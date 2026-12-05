@@ -1136,6 +1136,7 @@ async function assertTourStep(page, id, tab, target = null) {
     assert(await page.isVisible(`a[data-whatsapp-contact="G1"][href="https://wa.me/919876543210"]`), 'travel cards expose a WhatsApp chat link beside the call action');
     await page.click('[data-action="logistics-mode"][data-value="gift"]');
     assert(!(await page.isVisible('[data-action="add-pickup"]')), 'Gift mode hides the add-travel action');
+    assert(!(await page.isVisible('[data-whatsapp-contact="G1"]')), 'Gift mode hides the WhatsApp chat link');
     await page.waitForSelector('[data-action="increment-gift"][data-id="G1"]');
     assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('Gift One'), 'gift tab offers a Gift One button');
     await page.click('[data-action="increment-gift"][data-id="G1"]');
@@ -1144,7 +1145,12 @@ async function assertTourStep(page, id, tab, target = null) {
     assert((await page.textContent('[data-gift-progress]'))?.includes('1 gifts given'), 'gift progress counts the actual gift given, not only a card');
     assert((await page.getAttribute('[data-gift-progress]', 'data-gift-progress')) === '1:2', 'gift progress uses one default gift per family as the target');
     assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('Gift one more'), 'given gifts offer the Gift one more action');
+    await page.click('[data-action="increment-gift"][data-id="G1"]');
+    await page.waitForFunction(() => document.querySelector('[data-gift-progress]')?.getAttribute('data-gift-progress') === '2:3');
+    assert((await page.textContent('[data-gift-progress]'))?.includes('2 gifts given'), 'extra gifts increase the actual total and target');
     assert(await page.isVisible('[data-action="decrement-gift"][data-id="G1"]'), 'Remove one appears after a gift is given');
+    await page.click('[data-action="decrement-gift"][data-id="G1"]');
+    await page.waitForFunction(() => document.querySelector('[data-gift-progress]')?.getAttribute('data-gift-progress') === '1:2');
     await page.click('[data-action="decrement-gift"][data-id="G1"]');
     await page.waitForFunction(() => !document.querySelector('[data-action="decrement-gift"][data-id="G1"]'));
     assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 0, 'Remove one decrements the family gift count');

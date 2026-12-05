@@ -202,6 +202,8 @@ Do these in order (each step is reversible until the last):
 - Copy tone: warm, hosting-guests ("ji", "Welcome", "We're so glad you're here").
 
 ## 11. Changelog
+- **v1.8.18** Gift mode hides travel-card WhatsApp chat icons. The remaining WhatsApp icon is slightly larger and uses a cleaner WhatsApp glyph.
+- **v1.8.17** Gift progress totals one unit per family by default, while extra gifts increase both the given total and the required target. A family with two gifts contributes two units but remains one gifted family.
 - **v1.8.16** WhatsApp phone links preserve a leading `+`; otherwise they prepend `+91` to the digit-only number.
 - **v1.8.15** Travel-card WhatsApp icons are smaller inline icons without a circle, and numbers without a `+` prefix default to India (`+91`) in the `wa.me` link. Gift mode now treats one gift as the default for each Logistics family; extra gifts increase the actual given total, and the post-gift action reads **Gift one more**.
 

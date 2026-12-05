@@ -1601,7 +1601,12 @@
     const giftDone = isGiftMode
       ? s.logistics.reduce((sum, g) => sum + (Number(g.giftCount) || 0), 0)
       : 0;
-    const giftTarget = isGiftMode ? s.logistics.length : total;
+    const giftTarget = isGiftMode
+      ? s.logistics.reduce((sum, g) => {
+          const giftCount = Number(g.giftCount) || 0;
+          return sum + (giftCount > 0 ? giftCount : 1);
+        }, 0)
+      : total;
     const done = isGiftMode
       ? giftDone
       : s.logistics.filter((g) => g[mode.statusKey] === mode.done).length;
@@ -1621,10 +1626,10 @@
       const whatsapp = whatsAppHref(g.contact);
       return `<div class="flex min-h-[44px] items-center gap-2">
         <a href="tel:${telHref(g.contact)}" class="text-sm font-medium text-kumkum-600">📞 ${escapeHtml(g.contact)}</a>
-        ${whatsapp ? `<a href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"
+        ${!isGiftMode && whatsapp ? `<a href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"
           aria-label="Chat with ${escapeHtml(g.contact)} on WhatsApp" title="Chat on WhatsApp"
           class="inline-flex h-11 w-11 items-center justify-center text-mehndi-700 no-underline"
-          data-whatsapp-contact="${escapeHtml(g.id)}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.37 8.5 8.5 0 0 1-3.8-.93L3 20l1.06-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 8.5c.2 3.2 2.8 5.8 6 6l1.5-1.5-2-1-1 1c-1.4-.5-2.5-1.6-3-3l1-1-1.5-2.5Z"/></svg><span class="sr-only">WhatsApp</span></a>` : ''}
+          data-whatsapp-contact="${escapeHtml(g.id)}"><svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.91 11.91 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.96L.07 24l6.25-1.64a11.9 11.9 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.91 0-3.18-1.24-6.17-3.43-8.43Zm-8.47 18.31h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97 1-3.62-.24-.37a9.89 9.89 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.02 2.91a9.85 9.85 0 0 1 2.9 7.01c-.01 5.47-4.46 9.88-9.96 9.88Zm5.44-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg><span class="sr-only">WhatsApp</span></a>` : ''}
       </div>`;
     };
 
