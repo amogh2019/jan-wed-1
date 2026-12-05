@@ -152,7 +152,7 @@
       lastSynced: null,
       online: navigator.onLine,
       pickupFilter: 'all',
-      logisticsMode: 'pickup', // 'pickup' (arrivals) | 'drop' (departures)
+      logisticsMode: 'pickup', // 'pickup' (arrivals) | 'gift' (return gifts) | 'drop' (departures)
       pickupSearch: '',
       memberSearch: '',
       formResponses: null, formGroupsDrafts: {}, // admin: sign-ups read from the Google Form tab (loaded on demand)
@@ -1567,6 +1567,7 @@
   /** Pick-up (arrival) and drop (departure) are the same rows seen through two lenses. */
   const TRAVEL_MODES = {
     pickup: { statusKey: 'pickupStatus', done: 'Picked Up', timeKey: 'arrival', action: 'toggle-pickup', keyPrefix: 'pickup', doneLabel: '✓ Mark as Picked Up', welcomed: 'families welcomed', icon: '🚐' },
+    gift: { timeKey: 'departure', keyPrefix: 'gift', welcomed: 'return gifts', icon: '🎁' },
     drop: { statusKey: 'dropStatus', done: 'Dropped Off', timeKey: 'departure', action: 'toggle-dropoff', keyPrefix: 'drop', doneLabel: '✓ Mark as Dropped Off', welcomed: 'families seen off', icon: '🧳' },
   };
 
@@ -1581,14 +1582,17 @@
 
   Views.pickups = (s) => {
     const mode = TRAVEL_MODES[s.logisticsMode] || TRAVEL_MODES.pickup;
+    const isGiftMode = s.logisticsMode === 'gift';
     const q = s.pickupSearch.trim().toLowerCase();
     const list = s.logistics.filter((g) => {
-      if (s.pickupFilter !== 'all' && g[mode.statusKey] !== s.pickupFilter) return false;
+      if (!isGiftMode && s.pickupFilter !== 'all' && g[mode.statusKey] !== s.pickupFilter) return false;
       if (!q) return true;
       return [g.name, g.contact, g.mode, g.id, g.email].some((v) => String(v || '').toLowerCase().includes(q));
     }).sort(byTime(mode.timeKey));
-    const done = s.logistics.filter((g) => g[mode.statusKey] === mode.done).length;
     const total = s.logistics.length;
+    const done = isGiftMode
+      ? s.logistics.filter((g) => Number(g.giftCount) > 0).length
+      : s.logistics.filter((g) => g[mode.statusKey] === mode.done).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     const chip = (value, label) => `<button data-action="pickup-filter" data-value="${value}" aria-pressed="${s.pickupFilter === value}"
         class="${s.pickupFilter === value ? 'chip-on' : 'chip-off'} shrink-0">${label}</button>`;
@@ -1607,16 +1611,20 @@
       <div class="space-y-3">
         ${list.map((g) => {
           const finished = g[mode.statusKey] === mode.done;
+          const giftCount = Number(g.giftCount) || 0;
+          const isGiftMode = s.logisticsMode === 'gift';
           const key = `${mode.keyPrefix}:${g.id}`;
           return `
-          <article class="card p-4 ${finished ? 'ring-1 ring-mehndi-300' : ''}">
+          <article class="card p-4 ${(finished || (isGiftMode && giftCount > 0)) ? 'ring-1 ring-mehndi-300' : ''}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <h4 class="font-semibold text-ink-900 truncate">${escapeHtml(g.name)} ${guestCount(g)}</h4>
                 ${contactLink(g)}
                 ${g.email ? `<p class="text-[11px] text-ink-400 truncate">Linked to ${escapeHtml([g.email, ...(g.familyEmails || [])].join(', '))}</p>` : ''}
               </div>
-              ${badge(g[mode.statusKey])}
+              ${isGiftMode
+                ? `<span class="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${giftCount ? 'bg-mehndi-100 text-mehndi-700 ring-mehndi-300' : 'bg-haldi-100 text-ink-600 ring-haldi-300'}">${giftCount ? `${giftCount} given` : 'Not Yet · 0'}</span>`
+                : badge(g[mode.statusKey])}
             </div>
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink-600">
               <div><dt class="text-ink-400">Arrival</dt><dd class="${mode.timeKey === 'arrival' ? 'font-semibold text-ink-800' : ''}">${escapeHtml(formatDateTime(g.arrival))}</dd></div>
@@ -1625,10 +1633,15 @@
             </dl>
             <div class="grid grid-cols-[auto_1fr] gap-2 mt-3">
               <button data-action="edit-pickup" data-id="${escapeHtml(g.id)}" class="btn btn-ghost px-4" aria-label="Edit ${escapeHtml(g.name)}">✎ Edit</button>
-              <button data-action="${mode.action}" data-id="${escapeHtml(g.id)}" data-next="${finished ? 'Pending' : mode.done}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
-                class="btn ${finished ? 'btn-ghost' : 'btn-primary'}">
-                ${spinnerOr(key, finished ? '↩︎ Mark as Pending' : mode.doneLabel)}
-              </button>
+              ${isGiftMode
+                ? `<button data-action="increment-gift" data-id="${escapeHtml(g.id)}" ${(Store.isPending(key) || giftCount >= 500) ? 'disabled' : ''} ${pendingAttrs(key)}
+                    class="btn btn-primary">
+                    ${spinnerOr(key, giftCount ? '+ One Gift Given' : '🎁 One Gift Given')}
+                  </button>`
+                : `<button data-action="${mode.action}" data-id="${escapeHtml(g.id)}" data-next="${finished ? 'Pending' : mode.done}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
+                    class="btn ${finished ? 'btn-ghost' : 'btn-primary'}">
+                    ${spinnerOr(key, finished ? '↩︎ Mark as Pending' : mode.doneLabel)}
+                  </button>`}
             </div>
           </article>`;
         }).join('')}
@@ -1636,16 +1649,18 @@
 
     return `
       ${pageHeader('Arrivals &amp; departures', 'Pick &amp; Drop', '', 'pick-drop-overview')}
-      <div class="flex gap-2 mb-3" role="tablist" aria-label="Pick-up or drop">${modeTab('pickup', '🚐 Pick-up')}${modeTab('drop', '🧳 Drop')}</div>
+      <div class="flex gap-2 mb-3" role="tablist" aria-label="Pick-up, gift or drop">${modeTab('pickup', '🚐 Pick-up')}${modeTab('gift', '🎁 Gift')}${modeTab('drop', '🧳 Drop')}</div>
       ${addButton('add-pickup', 'Add a guest’s travel')}
       <div class="card p-4 mb-3">
         <div class="flex justify-between text-sm text-ink-700"><span>${done} of ${total} ${mode.welcomed}</span><span class="font-semibold">${pct}%</span></div>
         <div class="mt-2 h-2 rounded-full bg-haldi-100 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-mehndi-400 to-mehndi-600 transition-all w-0" data-progress="${pct}"></div></div>
       </div>
       <input type="search" data-action="pickup-search" value="${escapeHtml(s.pickupSearch)}" placeholder="Search name, contact, mode, email…" aria-label="Search travel plans" class="input" />
-      <div class="flex gap-2 my-3 overflow-x-auto no-scrollbar">
-        ${chip('all', `All (${total})`)}${chip('Pending', `Pending (${total - done})`)}${chip(mode.done, `${mode.done} (${done})`)}
-      </div>
+      ${isGiftMode
+        ? `<div class="flex gap-2 my-3"><span class="chip-on">${done} families given a gift</span><span class="chip-off">${total - done} not yet</span></div>`
+        : `<div class="flex gap-2 my-3 overflow-x-auto no-scrollbar">
+            ${chip('all', `All (${total})`)}${chip('Pending', `Pending (${total - done})`)}${chip(mode.done, `${mode.done} (${done})`)}
+          </div>`}
       ${list.length ? listHtml : empty}`;
   };
 
@@ -2408,6 +2423,16 @@
       }
     },
 
+    async incrementGift(id) {
+      if (!window.confirm('Record one more return gift given for this family?')) return;
+      const data = await this.run(`gift:${id}`, () => Api.post('incrementGiftCount', { id }));
+      if (data) {
+        Store.set({ logistics: data.logistics });
+        const guest = data.logistics.find((g) => g.id === id);
+        Toast.show(`${guest?.giftCount || 0} gift(s) given to ${guest?.name || 'this family'}.`, 'success');
+      }
+    },
+
     async addMember(form) {
       const { email: input, role: roleSelect } = memberFormFields(form);
       const submittedEmail = input.value;
@@ -2880,7 +2905,7 @@
         case 'clear-notifications': void Actions.clearNotifications(); break;
         case 'add-pickup': Actions.openTravelForm(); break;
         case 'edit-pickup': Actions.openEditTravel(id); break;
-        case 'logistics-mode': Store.set({ logisticsMode: el.dataset.value === 'drop' ? 'drop' : 'pickup', pickupFilter: 'all' }); break;
+        case 'logistics-mode': Store.set({ logisticsMode: ['pickup', 'gift', 'drop'].includes(el.dataset.value) ? el.dataset.value : 'pickup', pickupFilter: 'all' }); break;
         case 'share-whatsapp': {
           const ev = findEvent(id);
           if (ev) WhatsApp.open(WhatsApp.buildMessage(ev));
@@ -2888,6 +2913,7 @@
         }
         case 'toggle-pickup': void Actions.updatePickup(id, el.dataset.next); break;
         case 'toggle-dropoff': void Actions.updateDropoff(id, el.dataset.next); break;
+        case 'increment-gift': void Actions.incrementGift(id); break;
         case 'remove-member': void Actions.removeMember(el.dataset.email); break;
         case 'pickup-filter': Store.set({ pickupFilter: el.dataset.value }); break;
         case 'jump-day': $(`#day-${Number(el.dataset.day)}`)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); break;

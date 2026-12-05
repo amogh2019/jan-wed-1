@@ -59,7 +59,7 @@ function makeBackend() {
   const groupCatalog = [];
   const stayCatalog = [];
   const logistics = [{ id: 'G1', name: 'Verma family', members: '3', contact: '+91 98765 43210', email: 'viewer@gmail.com',
-    arrival: '2027-01-22T14:30:00+05:30', departure: '', mode: 'Train', pickupStatus: 'Pending', dropStatus: 'Pending' }];
+    arrival: '2027-01-22T14:30:00+05:30', departure: '', mode: 'Train', pickupStatus: 'Pending', dropStatus: 'Pending', giftCount: 0 }];
   const familyContact = { name: 'Kaus', phone: '+91 90000 00000' };
   const audit = [];
   const notifications = [{ id: 'n1', at: new Date(Date.now() - 1000).toISOString(), title: 'Live now: Welcome', message: 'Welcome is live', eventId: '1', groups: [], sentBy: 'admin@gmail.com', pushStatus: 'Sent' }];
@@ -214,11 +214,16 @@ function makeBackend() {
         return { ok: true, data: { itinerary } };
       }
       if (body.action === 'addPickup') {
-        logistics.push({ id: `G${logistics.length + 1}`, name: p.name, members: p.members, contact: p.contact, email: p.email, arrival: '', departure: '', mode: p.mode, pickupStatus: p.pickupStatus, dropStatus: 'Pending' });
+        logistics.push({ id: `G${logistics.length + 1}`, name: p.name, members: p.members, contact: p.contact, email: p.email, arrival: '', departure: '', mode: p.mode, pickupStatus: p.pickupStatus, dropStatus: 'Pending', giftCount: 0 });
         return { ok: true, data: { logistics } };
       }
       if (body.action === 'updateDropoff') {
         logistics.find((g) => g.id === p.id).dropStatus = p.status;
+        return { ok: true, data: { logistics } };
+      }
+      if (body.action === 'incrementGiftCount') {
+        const row = logistics.find((g) => g.id === p.id);
+        row.giftCount = (Number(row.giftCount) || 0) + 1;
         return { ok: true, data: { logistics } };
       }
       if (body.action === 'updateLogistics') { // partial update: only keys the client sent
@@ -1123,6 +1128,12 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.waitForSelector('#modal-root [role="dialog"]', { state: 'detached' });
     const verma = backend.logistics.find((g) => g.id === 'G1');
     assert(verma.mode === 'Plane' && verma.arrival === '2027-01-22T14:30' && verma.email === 'viewer@gmail.com', 'travel edited, other fields kept');
+    await page.click('[data-action="logistics-mode"][data-value="gift"]');
+    await page.waitForSelector('[data-action="increment-gift"][data-id="G1"]');
+    assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('One Gift Given'), 'gift tab offers an increment button');
+    await page.click('[data-action="increment-gift"][data-id="G1"]');
+    await page.waitForFunction(() => document.querySelector('[data-action="increment-gift"][data-id="G1"]')?.textContent.includes('+ One Gift Given'));
+    assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 1, 'gift count increments for the family travel row');
     await page.click('[data-action="logistics-mode"][data-value="drop"]');
     await page.waitForSelector('[data-action="toggle-dropoff"][data-id="G2"]');
     backend.delayMs = 700;

@@ -38,7 +38,7 @@ Tab names and required columns (exact header text; case/space differences are to
 | Tab | Required columns | Optional (added later) |
 |---|---|---|
 | `Itinerary` | EventID, Day, Time, Title, Location, Status (`Upcoming`/`Live`/`Completed`) | MapLink (Google Maps link), Group (comma-separated audience labels; blank means everyone) |
-| `Logistics` | ID, Name, Members, Contact, ArrivalDateTime, DepartureDateTime, Mode, PickupStatus (`Pending`/`Picked Up`) | Email (guest's Google email → their "My Travel" tab), DropStatus (`Pending`/`Dropped Off`, backfilled `Pending`), FormResponse (Timestamp of the Google Form response the row was created from), FamilyEmails (comma-separated extra emails that also see the row on "My Travel"; filled from the form's family emails, editable by hand in the Sheet) |
+| `Logistics` | ID, Name, Members, Contact, ArrivalDateTime, DepartureDateTime, Mode, PickupStatus (`Pending`/`Picked Up`) | Email (guest's Google email → their "My Travel" tab), DropStatus (`Pending`/`Dropped Off`, backfilled `Pending`), FormResponse (Timestamp of the Google Form response the row was created from), FamilyEmails (comma-separated extra emails that also see the row on "My Travel"; filled from the form's family emails, editable by hand in the Sheet), GiftCount (number of return gifts given to this family, blank/invalid reads as `0`) |
 | `Members` | Email, Role (`Admin`/`Atithi`; legacy `Viewer` = Atithi), AddedBy, AddedDate | TourStatus (`Pending`/`Completed`/`Skipped`), TourCompletedAt, Groups (comma-separated labels), NotificationsClearedAt, Name (Google display name, saved once at first sign-in), Stay (place-of-stay label), Room (room number/name, ≤20 chars) |
 | `AuditLog` | Timestamp, UserEmail, ActionCategory, Details | |
 | `Notifications` | Timestamp, Title, Message, EventID, Groups, SentBy, PushStatus (created by `setup()`; one row per app announcement) | |
@@ -92,6 +92,7 @@ Every request: body size cap → local ID-token precheck → Google tokeninfo ve
 | `assignRoom` | Admin | `stay` (active Stays label), `room` (≤20 chars, no `< > " \``) and `emails` (1–30 members). Assigns or moves every listed member to that room; several members may share one room. One audit line per changed member, including the previous room. | Rooms |
 | `clearRoom` | Admin | Remove a member's Stay/Room. No-op (not audited) if they had none. | Rooms |
 | `updateMemberRole` | Admin | Change role (can't change own; can't remove last admin). | Admin Management |
+| `incrementGiftCount` | Admin | Increment a Logistics family's `GiftCount` by one. Maximum is `MAX_GUESTS_PER_PARTY`; increments are locked, audited, and return the updated logistics list. The Gift tab requires confirmation before incrementing. | Logistics |
 | `removeMember` | Admin | Remove (can't remove self or last admin). | Admin Management |
 | `addAdmin` / `removeAdmin` | Admin | Back-compat aliases. | Admin Management |
 | `completeTour` | any member | `status: Completed/Skipped`; only the caller's own row; recorded once. | Onboarding |
@@ -202,6 +203,7 @@ Do these in order (each step is reversible until the last):
 ## 11. Changelog
 
 - **v1.8.5** Warm “reading mode” tint: a fixed click-through `#warm-tint` multiply overlay (always on; off for print/forced-colors). Members: optional `Name` column, saved once from the verified Google token at a member’s first sign-in (set-once, never overwritten, best-effort, not audited); shown on the admin member card before “Added by” and searchable. Needs an Apps Script redeploy (run `setup()`). Cache `v1.8.5`.
+- **v1.8.10** Replaced member-level return-gift tracking with family-level `Logistics.GiftCount`. Pick & Drop gains a middle **Gift** mode; `Not Yet · 0` is initial and **One Gift Given** confirms and increments the count once per tap. Run `setup()` to add/backfill the column.
 - **v1.8.8** Family members see their family's travel: new optional `Logistics.FamilyEmails` (comma-separated) is filled from the form's family emails on onboarding, and `session.myTravel` matches a guest's email against both `Email` and `FamilyEmails`. Existing rows can be filled by hand in the Sheet. Admins see the linked emails on each travel card; guests never see other emails.
 - **v1.8.7** Guest sign-ups: repeat form responses from an already-onboarded email are no longer hidden; each response's travel plan is added to Logistics once (tracked by new optional `Logistics.FormResponse`, plus email + family name + arrival + departure matching for older rows). Sheet change is additive only; run `setup()` or onboard once to add the column.
 - **v1.8.6** Members: Group labels and New access / Invite a member are collapsible cards with preserved disclosure state. The admin Notifications Announce FAB is slightly smaller and raised above the bottom navigation. Cache `v1.8.6`.

@@ -71,13 +71,13 @@ var OPTIONAL_HEADERS = {
   // Email links a travel row to the Atithi who sees it on "My travel"; DropStatus tracks the departure drop-off.
   // FormResponse: the Google Form response (its Timestamp) a row was created from, so a guest's repeat sign-ups are each onboarded once.
   // FamilyEmails: extra emails (comma separated) that also see this row on "My travel"; filled from the form's family emails.
-  Logistics: ['Email', 'DropStatus', 'FormResponse', 'FamilyEmails'],
+  Logistics: ['Email', 'DropStatus', 'FormResponse', 'FamilyEmails', 'GiftCount'],
 };
 
 // Defaults written ONLY into blank cells of rows that have a key value.
 var BACKFILL = {
   Itinerary: { key: 'EventID', values: { Status: 'Upcoming' } },
-  Logistics: { key: 'ID', values: { PickupStatus: 'Pending', DropStatus: 'Pending' } },
+  Logistics: { key: 'ID', values: { PickupStatus: 'Pending', DropStatus: 'Pending', GiftCount: 0 } },
   Members: { key: 'Email', values: { Role: 'Atithi', TourStatus: 'Pending' } },
 };
 
@@ -717,6 +717,24 @@ var ACTIONS_ = {
     writeAudit_(user.email, AUDIT_CATEGORY.ADMIN, 'Changed role of ' + email + ' from ' + previous + ' to ' + role, req.timestamp);
 
     return { members: readMembers_() };
+  },
+
+  incrementGiftCount: function (payload, user, req) {
+    var id = requireString_(payload.id, 'id');
+    ensureColumns_(SHEETS.LOGISTICS, ['GiftCount']);
+    var table = readTable_(SHEETS.LOGISTICS);
+    var row = findRow_(table, 'ID', id);
+    if (!row) throw new AppError('NOT_FOUND', 'Guest record ' + id + ' not found.');
+
+    var raw = Number(row.values.GiftCount);
+    var previous = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
+    if (previous >= MAX_GUESTS_PER_PARTY) {
+      throw new AppError('CONFLICT', 'Gift count is already at the maximum for this family.');
+    }
+    var next = previous + 1;
+    setCell_(table, row, 'GiftCount', next);
+    writeAudit_(user.email, AUDIT_CATEGORY.LOGISTICS, 'Recorded return gift ' + next + ' for ' + (String(row.values.Name || id)) + ' (ID ' + id + ')', req.timestamp);
+    return { logistics: readLogistics_() };
   },
 
   removeMember: function (payload, user, req) {
@@ -1487,6 +1505,12 @@ function parseEmailList_(v) {
   return out;
 }
 
+function normalizeGiftCount_(v) {
+  var n = Number(v);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.min(MAX_GUESTS_PER_PARTY, Math.floor(n));
+}
+
 function readLogistics_() {
   return readTable_(SHEETS.LOGISTICS).rows
     .filter(function (r) { return String(r.values.ID || '').trim() !== ''; })
@@ -1506,6 +1530,7 @@ function readLogistics_() {
         mode: String(v.Mode || '').trim(),
         pickupStatus: PICKUP_STATUSES.indexOf(pickup) >= 0 ? pickup : 'Pending',
         dropStatus: DROP_STATUSES.indexOf(drop) >= 0 ? drop : 'Pending',
+        giftCount: normalizeGiftCount_(v.GiftCount),
       };
     });
 }
