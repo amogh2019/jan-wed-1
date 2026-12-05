@@ -58,7 +58,7 @@ function makeBackend() {
     mapLink: 'https://maps.app.goo.gl/welcome123', status: 'Upcoming', groups: [] }];
   const groupCatalog = [];
   const stayCatalog = [];
-  const logistics = [{ id: 'G1', name: 'Verma family', members: '3', contact: '+91 98765 43210', email: 'viewer@gmail.com',
+  const logistics = [{ id: 'G1', name: 'Verma family', members: '3', contact: '98765 43210', email: 'viewer@gmail.com',
     arrival: '2027-01-22T14:30:00+05:30', departure: '', mode: 'Train', pickupStatus: 'Pending', dropStatus: 'Pending', giftCount: 0 }];
   const familyContact = { name: 'Kaus', phone: '+91 90000 00000' };
   const audit = [];
@@ -1142,7 +1142,8 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.waitForSelector('[data-action="decrement-gift"][data-id="G1"]');
     assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 1, 'gift count increments for the family travel row');
     assert((await page.textContent('[data-gift-progress]'))?.includes('1 gifts given'), 'gift progress counts the actual gift given, not only a card');
-    assert((await page.getAttribute('[data-gift-progress]', 'data-gift-progress')) === '1:7', 'gift progress uses family member counts as the expected gift total');
+    assert((await page.getAttribute('[data-gift-progress]', 'data-gift-progress')) === '1:2', 'gift progress uses one default gift per family as the target');
+    assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('Gift one more'), 'given gifts offer the Gift one more action');
     assert(await page.isVisible('[data-action="decrement-gift"][data-id="G1"]'), 'Remove one appears after a gift is given');
     await page.click('[data-action="decrement-gift"][data-id="G1"]');
     await page.waitForFunction(() => !document.querySelector('[data-action="decrement-gift"][data-id="G1"]'));

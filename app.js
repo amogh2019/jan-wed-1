@@ -1580,9 +1580,12 @@
 
   const telHref = (contact) => escapeHtml(String(contact).replaceAll(/[^\d+]/g, ''));
   const whatsAppHref = (contact) => {
-    let digits = String(contact || '').replaceAll(/\D/g, '');
+    const raw = String(contact || '').trim();
+    let digits = raw.replaceAll(/\D/g, '');
     if (digits.startsWith('00')) digits = digits.slice(2);
-    return digits ? `https://wa.me/${digits}` : '';
+    if (!digits) return '';
+    const phone = raw.startsWith('+') ? `+${digits}` : `+91${digits.replace(/^0/, '')}`;
+    return `https://wa.me/${phone.replaceAll('+', '')}`;
   };
 
   Views.pickups = (s) => {
@@ -1598,12 +1601,7 @@
     const giftDone = isGiftMode
       ? s.logistics.reduce((sum, g) => sum + (Number(g.giftCount) || 0), 0)
       : 0;
-    const giftTarget = isGiftMode
-      ? s.logistics.reduce((sum, g) => {
-          const count = Number(g.members);
-          return sum + (Number.isFinite(count) && count > 0 ? Math.floor(count) : 1);
-        }, 0)
-      : total;
+    const giftTarget = isGiftMode ? s.logistics.length : total;
     const done = isGiftMode
       ? giftDone
       : s.logistics.filter((g) => g[mode.statusKey] === mode.done).length;
@@ -1625,8 +1623,8 @@
         <a href="tel:${telHref(g.contact)}" class="text-sm font-medium text-kumkum-600">📞 ${escapeHtml(g.contact)}</a>
         ${whatsapp ? `<a href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"
           aria-label="Chat with ${escapeHtml(g.contact)} on WhatsApp" title="Chat on WhatsApp"
-          class="grid min-h-[44px] min-w-[44px] place-items-center rounded-full border border-mehndi-200 bg-mehndi-50 text-mehndi-700 no-underline"
-          data-whatsapp-contact="${escapeHtml(g.id)}">💬<span class="sr-only">WhatsApp</span></a>` : ''}
+          class="inline-flex h-11 w-11 items-center justify-center text-mehndi-700 no-underline"
+          data-whatsapp-contact="${escapeHtml(g.id)}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.37 8.5 8.5 0 0 1-3.8-.93L3 20l1.06-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 8.5c.2 3.2 2.8 5.8 6 6l1.5-1.5-2-1-1 1c-1.4-.5-2.5-1.6-3-3l1-1-1.5-2.5Z"/></svg><span class="sr-only">WhatsApp</span></a>` : ''}
       </div>`;
     };
 
@@ -1660,7 +1658,7 @@
               ? `<div class="flex items-center gap-2 mt-3">
                   <button data-action="increment-gift" data-id="${escapeHtml(g.id)}" ${(Store.isPending(key) || giftCount >= 500) ? 'disabled' : ''} ${pendingAttrs(key)}
                     class="btn ${giftCount ? 'btn-ghost' : 'btn-primary'} flex-1 min-h-[44px]">
-                    ${spinnerOr(key, giftCount ? 'Gift One' : '🎁 Gift One')}
+                    ${spinnerOr(key, giftCount ? 'Gift one more' : '🎁 Gift One')}
                   </button>
                   ${giftCount
                     ? `<button data-action="decrement-gift" data-id="${escapeHtml(g.id)}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
