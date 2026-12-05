@@ -1142,12 +1142,12 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.click('[data-action="increment-gift"][data-id="G1"]');
     await page.waitForSelector('[data-action="decrement-gift"][data-id="G1"]');
     assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 1, 'gift count increments for the family travel row');
-    assert((await page.textContent('[data-gift-progress]'))?.includes('1 gifts given'), 'gift progress counts the actual gift given, not only a card');
+    assert((await page.textContent('[data-gift-progress]'))?.includes('1 families gifted'), 'gift progress identifies the number of families already gifted');
     assert((await page.getAttribute('[data-gift-progress]', 'data-gift-progress')) === '1:2', 'gift progress uses one default gift per family as the target');
     assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('Gift one more'), 'given gifts offer the Gift one more action');
     await page.click('[data-action="increment-gift"][data-id="G1"]');
     await page.waitForFunction(() => document.querySelector('[data-gift-progress]')?.getAttribute('data-gift-progress') === '2:3');
-    assert((await page.textContent('[data-gift-progress]'))?.includes('2 gifts given'), 'extra gifts increase the actual total and target');
+    assert((await page.textContent('[data-gift-progress]'))?.includes('1 families gifted'), 'extra gifts on one family keep the family count at one');
     assert(await page.isVisible('[data-action="decrement-gift"][data-id="G1"]'), 'Remove one appears after a gift is given');
     await page.click('[data-action="decrement-gift"][data-id="G1"]');
     await page.waitForFunction(() => document.querySelector('[data-gift-progress]')?.getAttribute('data-gift-progress') === '1:2');

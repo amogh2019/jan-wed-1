@@ -202,6 +202,8 @@ Do these in order (each step is reversible until the last):
 - Copy tone: warm, hosting-guests ("ji", "Welcome", "We're so glad you're here").
 
 ## 11. Changelog
+- **v1.8.20** Gift progress distinguishes unique families gifted from the extra-gift total: the first pill shows family count, while the remaining pill shows ungifted families.
+- **v1.8.19** WhatsApp is a text-sized chat icon beside the phone number, matching the scale of the phone icon.
 - **v1.8.18** Gift mode hides travel-card WhatsApp chat icons. The remaining WhatsApp icon is slightly larger and uses a cleaner WhatsApp glyph.
 - **v1.8.17** Gift progress totals one unit per family by default, while extra gifts increase both the given total and the required target. A family with two gifts contributes two units but remains one gifted family.
 - **v1.8.16** WhatsApp phone links preserve a leading `+`; otherwise they prepend `+91` to the digit-only number.
