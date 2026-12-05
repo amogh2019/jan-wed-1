@@ -226,6 +226,11 @@ function makeBackend() {
         row.giftCount = (Number(row.giftCount) || 0) + 1;
         return { ok: true, data: { logistics } };
       }
+      if (body.action === 'decrementGiftCount') {
+        const row = logistics.find((g) => g.id === p.id);
+        row.giftCount = Math.max(0, (Number(row.giftCount) || 0) - 1);
+        return { ok: true, data: { logistics } };
+      }
       if (body.action === 'updateLogistics') { // partial update: only keys the client sent
         const row = logistics.find((g) => g.id === p.id);
         const changed = Object.keys(p).filter((k) => k !== 'id' && row[k] !== p[k]);
@@ -1128,12 +1133,20 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.waitForSelector('#modal-root [role="dialog"]', { state: 'detached' });
     const verma = backend.logistics.find((g) => g.id === 'G1');
     assert(verma.mode === 'Plane' && verma.arrival === '2027-01-22T14:30' && verma.email === 'viewer@gmail.com', 'travel edited, other fields kept');
+    assert(await page.isVisible(`a[data-whatsapp-contact="G1"][href="https://wa.me/919876543210"]`), 'travel cards expose a WhatsApp chat link beside the call action');
     await page.click('[data-action="logistics-mode"][data-value="gift"]');
+    assert(!(await page.isVisible('[data-action="add-pickup"]')), 'Gift mode hides the add-travel action');
     await page.waitForSelector('[data-action="increment-gift"][data-id="G1"]');
-    assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('One Gift Given'), 'gift tab offers an increment button');
+    assert((await page.textContent('[data-action="increment-gift"][data-id="G1"]')).includes('Gift One'), 'gift tab offers a Gift One button');
     await page.click('[data-action="increment-gift"][data-id="G1"]');
-    await page.waitForFunction(() => document.querySelector('[data-action="increment-gift"][data-id="G1"]')?.textContent.includes('+ One Gift Given'));
+    await page.waitForSelector('[data-action="decrement-gift"][data-id="G1"]');
     assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 1, 'gift count increments for the family travel row');
+    assert((await page.textContent('[data-gift-progress]'))?.includes('1 gifts given'), 'gift progress counts the actual gift given, not only a card');
+    assert((await page.getAttribute('[data-gift-progress]', 'data-gift-progress')) === '1:7', 'gift progress uses family member counts as the expected gift total');
+    assert(await page.isVisible('[data-action="decrement-gift"][data-id="G1"]'), 'Remove one appears after a gift is given');
+    await page.click('[data-action="decrement-gift"][data-id="G1"]');
+    await page.waitForFunction(() => !document.querySelector('[data-action="decrement-gift"][data-id="G1"]'));
+    assert(backend.logistics.find((g) => g.id === 'G1').giftCount === 0, 'Remove one decrements the family gift count');
     await page.click('[data-action="logistics-mode"][data-value="drop"]');
     await page.waitForSelector('[data-action="toggle-dropoff"][data-id="G2"]');
     backend.delayMs = 700;

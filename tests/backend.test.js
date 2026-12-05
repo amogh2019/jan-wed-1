@@ -72,7 +72,7 @@ test('admin session includes logistics and members', () => {
 
 test('viewers cannot run admin actions and the attempt is audited', () => {
   const b = withViewer();
-  for (const action of ['updateEvent', 'updatePickup', 'updateDropoff', 'incrementGiftCount', 'addEvent', 'addPickup', 'addMember', 'updateMemberRole', 'removeMember', 'addAdmin', 'deleteEvent', 'updateMemberGroups', 'updateEventGroup', 'listFormResponses', 'onboardFormResponse']) {
+  for (const action of ['updateEvent', 'updatePickup', 'updateDropoff', 'incrementGiftCount', 'decrementGiftCount', 'addEvent', 'addPickup', 'addMember', 'updateMemberRole', 'removeMember', 'addAdmin', 'deleteEvent', 'updateMemberGroups', 'updateEventGroup', 'listFormResponses', 'onboardFormResponse']) {
     assert.equal(b.call(VIEWER, action, { eventId: '1', status: 'Live', email: 'x@example.com' }).code, 'FORBIDDEN');
   }
   assert.ok(b.audit().every((r) => r[2] === 'Security' && r[1] === VIEWER));
@@ -542,6 +542,11 @@ test('return gifts: count increments per Logistics row, is capped, audited and d
   const second = b.call(ADMIN, 'incrementGiftCount', { id: 'G1' });
   assert.equal(second.ok, true);
   assert.equal(second.data.logistics[0].giftCount, 2);
+  const removed = b.call(ADMIN, 'decrementGiftCount', { id: 'G1' });
+  assert.equal(removed.ok, true);
+  assert.equal(removed.data.logistics[0].giftCount, 1);
+  assert.match(b.audit().at(-1)[3], /Removed one return gift for John Doe \(ID G1\): 2 to 1/);
+  assert.equal(b.call(ADMIN, 'decrementGiftCount', { id: 'G9' }).code, 'NOT_FOUND');
   assert.equal(b.call(VIEWER, 'incrementGiftCount', { id: 'G1' }).code, 'FORBIDDEN');
 });
 

@@ -93,6 +93,7 @@ Every request: body size cap → local ID-token precheck → Google tokeninfo ve
 | `clearRoom` | Admin | Remove a member's Stay/Room. No-op (not audited) if they had none. | Rooms |
 | `updateMemberRole` | Admin | Change role (can't change own; can't remove last admin). | Admin Management |
 | `incrementGiftCount` | Admin | Increment a Logistics family's `GiftCount` by one. Maximum is `MAX_GUESTS_PER_PARTY`; increments are locked, audited, and return the updated logistics list. The Gift tab requires confirmation before incrementing. | Logistics |
+| `decrementGiftCount` | Admin | Decrement a Logistics family's `GiftCount` by one, rejected when it is already `0`. Confirmed in the Gift tab and audited. | Logistics |
 | `removeMember` | Admin | Remove (can't remove self or last admin). | Admin Management |
 | `addAdmin` / `removeAdmin` | Admin | Back-compat aliases. | Admin Management |
 | `completeTour` | any member | `status: Completed/Skipped`; only the caller's own row; recorded once. | Onboarding |
@@ -203,6 +204,10 @@ Do these in order (each step is reversible until the last):
 ## 11. Changelog
 
 - **v1.8.5** Warm “reading mode” tint: a fixed click-through `#warm-tint` multiply overlay (always on; off for print/forced-colors). Members: optional `Name` column, saved once from the verified Google token at a member’s first sign-in (set-once, never overwritten, best-effort, not audited); shown on the admin member card before “Added by” and searchable. Needs an Apps Script redeploy (run `setup()`). Cache `v1.8.5`.
+- **v1.8.14** Travel cards keep the one-tap phone call link and add a 44px WhatsApp chat icon. The chat link uses digits from the stored phone number in `https://wa.me/<digits>`, opens in a new tab and includes accessible labeling.
+- **v1.8.13** The Gift mode is read through existing Logistics families only: “Add a guest’s travel” is hidden while Gift is selected and remains available in Pick-up and Drop.
+- **v1.8.12** Gift progress counts gifts given, not just affected family cards: actual progress is the sum of all `GiftCount` values; the target is the sum of family `Members` counts (blank/invalid counts contribute one family). A card with multiple gifts can therefore contribute multiple units.
+- **v1.8.11** Gift cards: removed Edit in Gift mode; **Gift One** increments and a smaller **Remove one** button decrements a family gift count. Not-yet-given cards use the haldi yellow palette; given cards use the mehndi green palette and a quieter `Gift One` control.
 - **v1.8.10** Replaced member-level return-gift tracking with family-level `Logistics.GiftCount`. Pick & Drop gains a middle **Gift** mode; `Not Yet · 0` is initial and **One Gift Given** confirms and increments the count once per tap. Run `setup()` to add/backfill the column.
 - **v1.8.8** Family members see their family's travel: new optional `Logistics.FamilyEmails` (comma-separated) is filled from the form's family emails on onboarding, and `session.myTravel` matches a guest's email against both `Email` and `FamilyEmails`. Existing rows can be filled by hand in the Sheet. Admins see the linked emails on each travel card; guests never see other emails.
 - **v1.8.7** Guest sign-ups: repeat form responses from an already-onboarded email are no longer hidden; each response's travel plan is added to Logistics once (tracked by new optional `Logistics.FormResponse`, plus email + family name + arrival + departure matching for older rows). Sheet change is additive only; run `setup()` or onboard once to add the column.

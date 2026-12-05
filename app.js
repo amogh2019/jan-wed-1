@@ -1579,6 +1579,11 @@
   };
 
   const telHref = (contact) => escapeHtml(String(contact).replaceAll(/[^\d+]/g, ''));
+  const whatsAppHref = (contact) => {
+    let digits = String(contact || '').replaceAll(/\D/g, '');
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    return digits ? `https://wa.me/${digits}` : '';
+  };
 
   Views.pickups = (s) => {
     const mode = TRAVEL_MODES[s.logisticsMode] || TRAVEL_MODES.pickup;
@@ -1590,10 +1595,20 @@
       return [g.name, g.contact, g.mode, g.id, g.email].some((v) => String(v || '').toLowerCase().includes(q));
     }).sort(byTime(mode.timeKey));
     const total = s.logistics.length;
+    const giftDone = isGiftMode
+      ? s.logistics.reduce((sum, g) => sum + (Number(g.giftCount) || 0), 0)
+      : 0;
+    const giftTarget = isGiftMode
+      ? s.logistics.reduce((sum, g) => {
+          const count = Number(g.members);
+          return sum + (Number.isFinite(count) && count > 0 ? Math.floor(count) : 1);
+        }, 0)
+      : total;
     const done = isGiftMode
-      ? s.logistics.filter((g) => Number(g.giftCount) > 0).length
+      ? giftDone
       : s.logistics.filter((g) => g[mode.statusKey] === mode.done).length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
+    const progressTotal = isGiftMode ? giftTarget : total;
+    const pct = progressTotal ? Math.min(100, Math.round((done / progressTotal) * 100)) : 0;
     const chip = (value, label) => `<button data-action="pickup-filter" data-value="${value}" aria-pressed="${s.pickupFilter === value}"
         class="${s.pickupFilter === value ? 'chip-on' : 'chip-off'} shrink-0">${label}</button>`;
     const modeTab = (value, label) => `<button data-action="logistics-mode" data-value="${value}" role="tab" aria-selected="${s.logisticsMode === value}"
@@ -1603,9 +1618,17 @@
       ? emptyState(mode.icon, 'No matching guests', 'Try a different search or filter.')
       : emptyState(mode.icon, 'No travel plans yet', 'Add the first arriving family above.');
     const guestCount = (g) => (g.members ? `<span class="text-xs font-normal text-ink-500">· ${escapeHtml(g.members)} guests</span>` : '');
-    const contactLink = (g) => (g.contact
-      ? `<a href="tel:${telHref(g.contact)}" class="text-sm font-medium text-kumkum-600">📞 ${escapeHtml(g.contact)}</a>`
-      : '');
+    const contactLink = (g) => {
+      if (!g.contact) return '';
+      const whatsapp = whatsAppHref(g.contact);
+      return `<div class="flex min-h-[44px] items-center gap-2">
+        <a href="tel:${telHref(g.contact)}" class="text-sm font-medium text-kumkum-600">📞 ${escapeHtml(g.contact)}</a>
+        ${whatsapp ? `<a href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"
+          aria-label="Chat with ${escapeHtml(g.contact)} on WhatsApp" title="Chat on WhatsApp"
+          class="grid min-h-[44px] min-w-[44px] place-items-center rounded-full border border-mehndi-200 bg-mehndi-50 text-mehndi-700 no-underline"
+          data-whatsapp-contact="${escapeHtml(g.id)}">💬<span class="sr-only">WhatsApp</span></a>` : ''}
+      </div>`;
+    };
 
     const listHtml = `
       <div class="space-y-3">
@@ -1615,7 +1638,9 @@
           const isGiftMode = s.logisticsMode === 'gift';
           const key = `${mode.keyPrefix}:${g.id}`;
           return `
-          <article class="card p-4 ${(finished || (isGiftMode && giftCount > 0)) ? 'ring-1 ring-mehndi-300' : ''}">
+          <article class="${isGiftMode
+            ? `card p-4 ${giftCount > 0 ? 'bg-mehndi-50 ring-1 ring-mehndi-300' : 'bg-haldi-50 ring-1 ring-haldi-300'}`
+            : `card p-4 ${finished ? 'ring-1 ring-mehndi-300' : ''}`}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <h4 class="font-semibold text-ink-900 truncate">${escapeHtml(g.name)} ${guestCount(g)}</h4>
@@ -1631,18 +1656,26 @@
               <div><dt class="text-ink-400">Departure</dt><dd class="${mode.timeKey === 'departure' ? 'font-semibold text-ink-800' : ''}">${escapeHtml(formatDateTime(g.departure))}</dd></div>
               <div class="col-span-2"><dt class="text-ink-400 inline">Mode:</dt> <dd class="inline">${escapeHtml(g.mode || '—')}</dd></div>
             </dl>
-            <div class="grid grid-cols-[auto_1fr] gap-2 mt-3">
-              <button data-action="edit-pickup" data-id="${escapeHtml(g.id)}" class="btn btn-ghost px-4" aria-label="Edit ${escapeHtml(g.name)}">✎ Edit</button>
-              ${isGiftMode
-                ? `<button data-action="increment-gift" data-id="${escapeHtml(g.id)}" ${(Store.isPending(key) || giftCount >= 500) ? 'disabled' : ''} ${pendingAttrs(key)}
-                    class="btn btn-primary">
-                    ${spinnerOr(key, giftCount ? '+ One Gift Given' : '🎁 One Gift Given')}
-                  </button>`
-                : `<button data-action="${mode.action}" data-id="${escapeHtml(g.id)}" data-next="${finished ? 'Pending' : mode.done}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
+            ${isGiftMode
+              ? `<div class="flex items-center gap-2 mt-3">
+                  <button data-action="increment-gift" data-id="${escapeHtml(g.id)}" ${(Store.isPending(key) || giftCount >= 500) ? 'disabled' : ''} ${pendingAttrs(key)}
+                    class="btn ${giftCount ? 'btn-ghost' : 'btn-primary'} flex-1 min-h-[44px]">
+                    ${spinnerOr(key, giftCount ? 'Gift One' : '🎁 Gift One')}
+                  </button>
+                  ${giftCount
+                    ? `<button data-action="decrement-gift" data-id="${escapeHtml(g.id)}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
+                        class="btn btn-ghost btn-sm min-h-[44px] px-3 text-ink-500">
+                        Remove one
+                      </button>`
+                    : ''}
+                </div>`
+              : `<div class="grid grid-cols-[auto_1fr] gap-2 mt-3">
+                  <button data-action="edit-pickup" data-id="${escapeHtml(g.id)}" class="btn btn-ghost px-4" aria-label="Edit ${escapeHtml(g.name)}">✎ Edit</button>
+                  <button data-action="${mode.action}" data-id="${escapeHtml(g.id)}" data-next="${finished ? 'Pending' : mode.done}" ${Store.isPending(key) ? 'disabled' : ''} ${pendingAttrs(key)}
                     class="btn ${finished ? 'btn-ghost' : 'btn-primary'}">
                     ${spinnerOr(key, finished ? '↩︎ Mark as Pending' : mode.doneLabel)}
-                  </button>`}
-            </div>
+                  </button>
+                </div>`}
           </article>`;
         }).join('')}
       </div>`;
@@ -1650,14 +1683,14 @@
     return `
       ${pageHeader('Arrivals &amp; departures', 'Pick &amp; Drop', '', 'pick-drop-overview')}
       <div class="flex gap-2 mb-3" role="tablist" aria-label="Pick-up, gift or drop">${modeTab('pickup', '🚐 Pick-up')}${modeTab('gift', '🎁 Gift')}${modeTab('drop', '🧳 Drop')}</div>
-      ${addButton('add-pickup', 'Add a guest’s travel')}
+      ${isGiftMode ? '' : addButton('add-pickup', 'Add a guest’s travel')}
       <div class="card p-4 mb-3">
-        <div class="flex justify-between text-sm text-ink-700"><span>${done} of ${total} ${mode.welcomed}</span><span class="font-semibold">${pct}%</span></div>
+        <div class="flex justify-between text-sm text-ink-700"><span>${done} of ${progressTotal} ${mode.welcomed}</span><span class="font-semibold">${pct}%</span></div>
         <div class="mt-2 h-2 rounded-full bg-haldi-100 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-mehndi-400 to-mehndi-600 transition-all w-0" data-progress="${pct}"></div></div>
       </div>
       <input type="search" data-action="pickup-search" value="${escapeHtml(s.pickupSearch)}" placeholder="Search name, contact, mode, email…" aria-label="Search travel plans" class="input" />
       ${isGiftMode
-        ? `<div class="flex gap-2 my-3"><span class="chip-on">${done} families given a gift</span><span class="chip-off">${total - done} not yet</span></div>`
+        ? `<div class="flex gap-2 my-3" data-gift-progress="${giftDone}:${giftTarget}"><span class="chip-on">${giftDone} gifts given</span><span class="chip-off">${Math.max(0, giftTarget - giftDone)} remaining</span></div>`
         : `<div class="flex gap-2 my-3 overflow-x-auto no-scrollbar">
             ${chip('all', `All (${total})`)}${chip('Pending', `Pending (${total - done})`)}${chip(mode.done, `${mode.done} (${done})`)}
           </div>`}
@@ -2424,8 +2457,18 @@
     },
 
     async incrementGift(id) {
-      if (!window.confirm('Record one more return gift given for this family?')) return;
+      if (!window.confirm('Give one return gift to this family?')) return;
       const data = await this.run(`gift:${id}`, () => Api.post('incrementGiftCount', { id }));
+      if (data) {
+        Store.set({ logistics: data.logistics });
+        const guest = data.logistics.find((g) => g.id === id);
+        Toast.show(`${guest?.giftCount || 0} gift(s) given to ${guest?.name || 'this family'}.`, 'success');
+      }
+    },
+
+    async decrementGift(id) {
+      if (!window.confirm('Remove one return gift from this family?')) return;
+      const data = await this.run(`gift:${id}`, () => Api.post('decrementGiftCount', { id }));
       if (data) {
         Store.set({ logistics: data.logistics });
         const guest = data.logistics.find((g) => g.id === id);
@@ -2914,6 +2957,7 @@
         case 'toggle-pickup': void Actions.updatePickup(id, el.dataset.next); break;
         case 'toggle-dropoff': void Actions.updateDropoff(id, el.dataset.next); break;
         case 'increment-gift': void Actions.incrementGift(id); break;
+        case 'decrement-gift': void Actions.decrementGift(id); break;
         case 'remove-member': void Actions.removeMember(el.dataset.email); break;
         case 'pickup-filter': Store.set({ pickupFilter: el.dataset.value }); break;
         case 'jump-day': $(`#day-${Number(el.dataset.day)}`)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); break;

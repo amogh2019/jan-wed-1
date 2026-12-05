@@ -737,6 +737,22 @@ var ACTIONS_ = {
     return { logistics: readLogistics_() };
   },
 
+  decrementGiftCount: function (payload, user, req) {
+    var id = requireString_(payload.id, 'id');
+    ensureColumns_(SHEETS.LOGISTICS, ['GiftCount']);
+    var table = readTable_(SHEETS.LOGISTICS);
+    var row = findRow_(table, 'ID', id);
+    if (!row) throw new AppError('NOT_FOUND', 'Guest record ' + id + ' not found.');
+
+    var raw = Number(row.values.GiftCount);
+    var previous = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
+    if (previous <= 0) throw new AppError('CONFLICT', 'No return gifts have been recorded for this family.');
+    var next = previous - 1;
+    setCell_(table, row, 'GiftCount', next);
+    writeAudit_(user.email, AUDIT_CATEGORY.LOGISTICS, 'Removed one return gift for ' + (String(row.values.Name || id)) + ' (ID ' + id + '): ' + previous + ' to ' + next, req.timestamp);
+    return { logistics: readLogistics_() };
+  },
+
   removeMember: function (payload, user, req) {
     var email = requireEmail_(payload.email, true);
     if (email === user.email) throw new AppError('FORBIDDEN', 'You cannot remove your own access.');
