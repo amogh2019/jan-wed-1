@@ -51,8 +51,8 @@ window.OneSignalDeferred = { push(callback) {
 
 function makeBackend() {
   const members = [
-    { email: 'admin@gmail.com', role: 'Admin', addedBy: 'setup()', addedDate: '', tourStatus: 'Completed', groups: [], googleName: 'Host Admin' },
-    { email: 'viewer@gmail.com', role: 'Viewer', addedBy: 'admin@gmail.com', addedDate: '', tourStatus: 'Completed', groups: [], name: 'Asha Verma' },
+    { email: 'admin@gmail.com', role: 'Admin', addedBy: 'setup()', addedDate: '', tourStatus: 'Completed', groups: [], language: 'en', googleName: 'Host Admin' },
+    { email: 'viewer@gmail.com', role: 'Viewer', addedBy: 'admin@gmail.com', addedDate: '', tourStatus: 'Completed', groups: [], language: 'en', name: 'Asha Verma' },
   ];
   const itinerary = [{ id: '1', day: 'Fri', time: '10:00', title: 'Welcome', location: 'Hall',
     mapLink: 'https://maps.app.goo.gl/welcome123', status: 'Upcoming', groups: [] }];
@@ -98,7 +98,7 @@ function makeBackend() {
         const cutoff = clearedNotifications.get(me) || 0;
         const visibleNotifications = notifications.filter((n) =>
           (isAdmin || this.ignoreAudienceFilters || matching(n.groups)) && Date.parse(n.at) > cutoff);
-        return { ok: true, data: { email: me, name: me, role: m.role, isAdmin, tourStatus: m.tourStatus,
+        return { ok: true, data: { email: me, name: me, role: m.role, isAdmin, tourStatus: m.tourStatus, language: m.language || 'en',
           groups: myGroups, knownGroups: [...new Set(members.flatMap((x) => x.groups || []).concat(itinerary.flatMap((x) => x.groups || [])))],
           groupCatalog: isAdmin ? groupCatalog : undefined,
           stayCatalog: isAdmin ? stayCatalog : undefined,
@@ -109,6 +109,13 @@ function makeBackend() {
             : visibleNotifications.map(({ sentBy, pushStatus, ...n }) => n),
           pushId: `m_${(me === 'viewer@gmail.com' ? 'a' : 'b').repeat(40)}`,
           myTravel, familyContact, ...(isAdmin ? { logistics, members } : {}) } };
+      }
+      if (body.action === 'updateLanguage') {
+        if (!['en', 'hi'].includes(body.payload?.language)) {
+          return { ok: false, code: 'BAD_REQUEST', error: 'Invalid language.' };
+        }
+        m.language = body.payload.language;
+        return { ok: true, data: { language: m.language } };
       }
       if (body.action === 'completeTour') { // any member may record their own tour outcome
         this.tourCalls.push(`${me}|${body.payload.status}`);
@@ -831,6 +838,20 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.click('#refresh-btn');
     await page.waitForTimeout(300);
     assert(!(await page.$('#tour-root')), 'tour does not replay after a sync');
+    await page.click('#account-btn');
+    await page.selectOption('#profile-language', 'hi');
+    await page.waitForFunction(() => document.documentElement.lang === 'hi');
+    assert(await page.textContent('[data-nav-key="nav.schedule"]') === 'कार्यक्रम', 'profile language switch translates app navigation');
+    assert(backend.members.find((m) => m.email === 'viewer@gmail.com').language === 'hi', 'profile language preference persists in the mock member');
+    await page.click('[data-modal="cancel"]');
+    await page.click('#account-btn');
+    await page.click('[data-modal="tour"]');
+    await page.waitForSelector('#tour-root');
+    assert((await page.textContent('#tour-title')).includes('नमस्ते'), 'Hindi profile replay opens a Hindi tour');
+    assert((await page.textContent('[data-tour="skip"]')) === 'टूर छोड़ें', 'Hindi tour controls are translated');
+    assert((await page.textContent('[data-tour="next"]')) === 'आगे', 'Hindi tour next button is translated');
+    await page.click('[data-tour="skip"]');
+    await page.waitForSelector('#tour-root', { state: 'detached' });
 
     await page.click('[data-tab="notifications"]');
     await page.waitForSelector('#view >> text=Welcome is live');

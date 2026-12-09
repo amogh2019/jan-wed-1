@@ -67,7 +67,7 @@ var OPTIONAL_HEADERS = {
   // Groups: the member's labels; NotificationsClearedAt: when they last tapped "Clear" in Notifications.
   // Stay/Room: the member's room assignment (one per member; several members may share a room).
   // Name: the member's Google display name, saved once on their first sign-in and never overwritten.
-  Members: ['TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name'],
+  Members: ['TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name', 'Language'],
   // Email links a travel row to the Atithi who sees it on "My travel"; DropStatus tracks the departure drop-off.
   // FormResponse: the Google Form response (its Timestamp) a row was created from, so a guest's repeat sign-ups are each onboarded once.
   // FamilyEmails: extra emails (comma separated) that also see this row on "My travel"; filled from the form's family emails.
@@ -78,10 +78,11 @@ var OPTIONAL_HEADERS = {
 var BACKFILL = {
   Itinerary: { key: 'EventID', values: { Status: 'Upcoming' } },
   Logistics: { key: 'ID', values: { PickupStatus: 'Pending', DropStatus: 'Pending', GiftCount: 0 } },
-  Members: { key: 'Email', values: { Role: 'Atithi', TourStatus: 'Pending' } },
+  Members: { key: 'Email', values: { Role: 'Atithi', TourStatus: 'Pending', Language: 'en' } },
 };
 
 var TOUR_STATUSES = ['Pending', 'Completed', 'Skipped'];
+var LANGUAGE_LIST = ['en', 'hi'];
 
 var ROLES = { ADMIN: 'Admin', ATITHI: 'Atithi' };
 var ROLE_LIST = [ROLES.ADMIN, ROLES.ATITHI];
@@ -168,6 +169,7 @@ function authenticate_(req) {
   }
   user.role = member.role;
   user.tourStatus = member.tourStatus;
+  user.language = normalizeLanguage_(member.language);
   user.groups = member.groups;
   user.notificationsClearedAt = member.notificationsClearedAt;
   user.stay = member.stay;
@@ -252,6 +254,7 @@ function buildSession_(user, admin) {
     role: user.role,
     isAdmin: admin,
     tourStatus: user.tourStatus || 'Pending',
+    language: normalizeLanguage_(user.language),
     groups: user.groups || [],
     // Guests only get ceremonies for everyone or for one of their groups; hosts see the whole programme.
     itinerary: admin ? itinerary : itinerary.filter(function (e) { return inGroups_(e.groups, user.groups); }),
@@ -785,6 +788,17 @@ ACTIONS_.removeAdmin = ACTIONS_.removeMember;
 
 /** Actions any member may call. Each one may only touch the caller's own row. */
 var MEMBER_ACTIONS_ = {
+  updateLanguage: function (payload, user) {
+    var language = requireOneOf_(payload.language, LANGUAGE_LIST, 'language');
+    ensureColumns_(SHEETS.MEMBERS, OPTIONAL_HEADERS.Members);
+
+    var table = readTable_(SHEETS.MEMBERS);
+    var row = findMemberRow_(table, user.email);
+    if (!row) throw new AppError('NOT_MEMBER', 'This Google account is not on the guest list.');
+    setCell_(table, row, 'Language', language);
+    return { language: language };
+  },
+
   completeTour: function (payload, user, req) {
     var status = requireOneOf_(payload.status, ['Completed', 'Skipped'], 'status');
     ensureColumns_(SHEETS.MEMBERS, OPTIONAL_HEADERS.Members);
@@ -866,6 +880,11 @@ function sameCell_(current, next) {
 function normalizeTour_(v) {
   var s = String(v || '').trim();
   return TOUR_STATUSES.indexOf(s) >= 0 ? s : 'Pending';
+}
+
+function normalizeLanguage_(v) {
+  var language = String(v || '').trim().toLowerCase();
+  return LANGUAGE_LIST.indexOf(language) >= 0 ? language : 'en';
 }
 
 /* ----------------------------------------------------------------------------
@@ -1560,6 +1579,7 @@ function readMembers_() {
         addedBy: String(r.values.AddedBy || ''),
         addedDate: formatDateTime_(r.values.AddedDate),
         tourStatus: normalizeTour_(r.values.TourStatus),
+        language: normalizeLanguage_(r.values.Language),
         groups: parseGroups_(r.values.Groups),
         notificationsClearedAt: toIso_(r.values.NotificationsClearedAt),
         stay: String(r.values.Stay == null ? '' : r.values.Stay).trim(),
@@ -1947,6 +1967,7 @@ function setup() {
   // Legacy "Viewer" stays valid so existing cells are not flagged (run migrateViewerToAtithi() to relabel them).
   applyListValidation_(SHEETS.MEMBERS, 'Role', ROLE_LIST.concat(LEGACY_GUEST_ROLES));
   applyListValidation_(SHEETS.MEMBERS, 'TourStatus', TOUR_STATUSES);
+  applyListValidation_(SHEETS.MEMBERS, 'Language', LANGUAGE_LIST);
   applyListValidation_(SHEETS.ITINERARY, 'Status', EVENT_STATUSES);
   applyListValidation_(SHEETS.LOGISTICS, 'PickupStatus', PICKUP_STATUSES);
   applyListValidation_(SHEETS.LOGISTICS, 'DropStatus', DROP_STATUSES);

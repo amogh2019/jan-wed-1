@@ -39,7 +39,7 @@ Tab names and required columns (exact header text; case/space differences are to
 |---|---|---|
 | `Itinerary` | EventID, Day, Time, Title, Location, Status (`Upcoming`/`Live`/`Completed`) | MapLink (Google Maps link), Group (comma-separated audience labels; blank means everyone) |
 | `Logistics` | ID, Name, Members, Contact, ArrivalDateTime, DepartureDateTime, Mode, PickupStatus (`Pending`/`Picked Up`) | Email (guest's Google email → their "My Travel" tab), DropStatus (`Pending`/`Dropped Off`, backfilled `Pending`), FormResponse (Timestamp of the Google Form response the row was created from), FamilyEmails (comma-separated extra emails that also see the row on "My Travel"; filled from the form's family emails, editable by hand in the Sheet), GiftCount (number of return gifts given to this family, blank/invalid reads as `0`) |
-| `Members` | Email, Role (`Admin`/`Atithi`; legacy `Viewer` = Atithi), AddedBy, AddedDate | TourStatus (`Pending`/`Completed`/`Skipped`), TourCompletedAt, Groups (comma-separated labels), NotificationsClearedAt, Name (Google display name, saved once at first sign-in), Stay (place-of-stay label), Room (room number/name, ≤20 chars) |
+| `Members` | Email, Role (`Admin`/`Atithi`; legacy `Viewer` = Atithi), AddedBy, AddedDate | TourStatus (`Pending`/`Completed`/`Skipped`), TourCompletedAt, Groups (comma-separated labels), NotificationsClearedAt, Name (Google display name, saved once at first sign-in), Stay (place-of-stay label), Room (room number/name, ≤20 chars), Language (`en`/`hi`, blank defaults to `en`) |
 | `AuditLog` | Timestamp, UserEmail, ActionCategory, Details | |
 | `Notifications` | Timestamp, Title, Message, EventID, Groups, SentBy, PushStatus (created by `setup()`; one row per app announcement) | |
 | `Groups` | Label, Status (`Active`/`Archived`; created by `setup()`) | |
@@ -73,7 +73,7 @@ Every request: body size cap → local ID-token precheck → Google tokeninfo ve
 
 | Action | Who | What | Audit category |
 |---|---|---|---|
-| `session` | any member | Returns user, role, tourStatus, member groups, filtered itinerary and recent notifications, opaque `pushId`, `myTravel` (only rows whose Email or FamilyEmails includes the caller, without the Email field), `familyContact`, `myRoom` (`{ stay, room }` for the caller only, or `null`) (+ full logistics, members with Stay/Room, known groups, group catalog and stay catalog for admins). Guests never receive other members' rooms. A guest's session still loads if Logistics is missing. PushStatus and sender details are Admin-only. | — |
+| `session` | any member | Returns user, role, tourStatus, language (`en`/`hi`), member groups, filtered itinerary and recent notifications, opaque `pushId`, `myTravel` (only rows whose Email or FamilyEmails includes the caller, without the Email field), `familyContact`, `myRoom` (`{ stay, room }` for the caller only, or `null`) (+ full logistics, members with Stay/Room, known groups, group catalog and stay catalog for admins). Guests never receive other members' rooms. A guest's session still loads if Logistics is missing. PushStatus and sender details are Admin-only. | — |
 | `updateEvent` | Admin | Set event status; `Live` triggers OneSignal push to all current Members when Group is blank, or to matching group members only. It does not target unrelated/stale OneSignal subscriptions. Each announcement is logged in `Notifications` even if push fails. Push opens the app directly to Notifications without the welcome overlay. | Event |
 | `broadcastNotification` | Admin | Send a standalone title and message to all current members (no groups selected) or the union of selected active groups. The notification and audit entry are recorded even when OneSignal delivery fails. The optional WhatsApp handoff includes the title and body, but not audience labels. | Event |
 | `updatePickup` | Admin | Set PickupStatus. | Logistics |
@@ -98,6 +98,7 @@ Every request: body size cap → local ID-token precheck → Google tokeninfo ve
 | `addAdmin` / `removeAdmin` | Admin | Back-compat aliases. | Admin Management |
 | `completeTour` | any member | `status: Completed/Skipped`; only the caller's own row; recorded once. | Onboarding |
 | `clearNotifications` | any member | Set the caller's `NotificationsClearedAt` timestamp, hiding existing notices for that member across devices without deleting shared history. | — |
+| `updateLanguage` | any member | Set only the caller's `Members.Language` preference to `en` or `hi`. Sheet records remain English; this affects frontend view rendering only and is not audited. | — |
 
 **Family contact for guests.** Set Script Properties `FAMILY_CONTACT_NAME` and `FAMILY_CONTACT_PHONE` (e.g. `+91 98765 43210`) to show a "Plans changed? Call …" button on every guest's My travel tab. Kept out of the repo on purpose; unset → the button is hidden.
 
@@ -202,6 +203,8 @@ Do these in order (each step is reversible until the last):
 - Copy tone: warm, hosting-guests ("ji", "Welcome", "We're so glad you're here").
 
 ## 11. Changelog
+- **v1.8.22** Hindi language mode now includes the welcome splash and the complete role-specific guided tour. Tour titles, body copy and controls use the same frontend dictionary and English fallback. Cache `v1.8.22`.
+- **v1.8.21** Added an English/Hindi profile language switch. `Members.Language` is an optional additive sheet column (`en` default); `updateLanguage` changes only the caller's preference. Frontend UI copy uses a curated key-based dictionary with English fallback, while all Sheet-sourced event, travel, name and notice data remains English. Cache `v1.8.21`.
 - **v1.8.20** Gift progress distinguishes unique families gifted from the extra-gift total: the first pill shows family count, while the remaining pill shows ungifted families.
 - **v1.8.19** WhatsApp is a text-sized chat icon beside the phone number, matching the scale of the phone icon.
 - **v1.8.18** Gift mode hides travel-card WhatsApp chat icons. The remaining WhatsApp icon is slightly larger and uses a cleaner WhatsApp glyph.

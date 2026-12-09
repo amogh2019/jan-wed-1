@@ -32,6 +32,142 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  /* App-authored UI strings. Sheet-sourced names and content are never translated here. */
+  const I18N = {
+    en: {
+      'nav.schedule': 'Schedule',
+      'nav.notices': 'Notices',
+      'nav.control': 'Event Control',
+      'nav.pickups': 'Pick & Drop',
+      'nav.travel': 'My Travel',
+      'nav.members': 'Members',
+      'nav.rooms': 'Rooms',
+      'profile.language': 'Language',
+      'profile.english': 'English',
+      'profile.hindi': 'Hindi',
+      'profile.tour': 'Replay the welcome tour',
+      'profile.install': 'Install this app',
+      'profile.installLink': 'Copy the install link for guests',
+      'profile.close': 'Close',
+      'profile.signout': 'Sign out',
+      'profile.guest': 'You are our honoured <b>guest</b> — follow the schedule, live updates and your travel right here.',
+      'profile.admin': 'You are a <b>host (Admin)</b> — you can run the schedule, pick-ups & drops and the guest list.',
+      'common.member': 'Member',
+      'common.cancel': 'Cancel',
+      'tour.skip': 'Skip tour',
+      'tour.back': 'Back',
+      'tour.next': 'Next',
+      'tour.finish': 'Finish tour',
+      'tour.step': 'Step',
+      'tour.of': 'of',
+      'tour.welcome.title': 'Namaste',
+      'tour.welcome.body': 'A quick walk-through of the places and tools that will help you enjoy the celebration.',
+      'tour.schedule.title': 'Your celebration schedule',
+      'tour.schedule.body': 'The programme is arranged by day, highlights what is Live or Up next, and links each venue to its map.',
+      'tour.scheduleDays.title': 'Explore every day',
+      'tour.scheduleDays.body': 'When more than one day is listed, use the day buttons to jump between them. The schedule refreshes automatically.',
+      'tour.notifications.title': 'Host announcements',
+      'tour.notifications.body': 'Live updates appear here. Clear hides them for your account without removing shared history.',
+      'tour.announce.title': 'Send an announcement',
+      'tour.announce.body': 'Tap 📣 Announce to write a note for everyone or selected groups, then optionally share the same message on WhatsApp.',
+      'tour.eventControl.title': 'Event Control',
+      'tour.eventControl.body': 'Create ceremonies, choose their audience, then mark one Live to notify guests and prepare a WhatsApp broadcast.',
+      'tour.pickDrop.title': 'Pick-up and drop-off',
+      'tour.pickDrop.body': 'Add and edit travel plans, switch between arrivals and departures, and track each family’s progress.',
+      'tour.members.title': 'Members & access',
+      'tour.members.body': 'Invite Atithis, assign roles and group labels, and manage the available group labels.',
+      'tour.rooms.title': 'Rooms',
+      'tour.rooms.body': 'Add places of stay, assign members to rooms, and tap any room to see who is staying there.',
+      'tour.travel.title': 'Your travel plans',
+      'tour.travel.withPlan': 'Check your arrival pick-up and departure drop here. If the details do not match your latest plan, contact the family shown on this screen.',
+      'tour.travel.noPlan': 'Your arrival and departure details will appear here once the family adds them. If you need to confirm your RSVP, please contact the family.',
+      'tour.yourRoom.title': 'Your room',
+      'tour.yourRoom.body': 'Your place of stay and room number are always here.',
+      'tour.notify.title': 'Never miss a ceremony',
+      'tour.notify.body': 'Use the notification banner to opt in if it is shown. If it is hidden, notifications may already be enabled. This tour never opens a permission prompt.',
+      'tour.profile.title': 'Your profile and help',
+      'tour.profile.body': 'See your account, replay this tour, open the install guide, or sign out.',
+      'tour.summary.title': 'You’re all set 🪔',
+      'tour.summary.body': 'That is everything you need. Enjoy every moment of the celebration!',
+      'welcome.translation': 'O Lord Ganesha, who has a curved trunk and a massive body, and whose brilliance is equal to millions of suns — please make all our endeavors free of obstacles, and bless our work always.',
+      'welcome.admin': 'Welcome back! Here is your central dashboard to manage and run',
+      'welcome.guest': 'With joy in our hearts, we welcome you to',
+      'welcome.enter': 'Enter the celebration',
+    },
+    hi: {
+      'nav.schedule': 'कार्यक्रम',
+      'nav.notices': 'सूचनाएं',
+      'nav.control': 'कार्यक्रम नियंत्रण',
+      'nav.pickups': 'लेना और छोड़ना',
+      'nav.travel': 'मेरी यात्रा',
+      'nav.members': 'सदस्य',
+      'nav.rooms': 'कक्ष',
+      'profile.language': 'भाषा',
+      'profile.english': 'English',
+      'profile.hindi': 'हिन्दी',
+      'profile.tour': 'स्वागत यात्रा फिर से देखें',
+      'profile.install': 'यह ऐप इंस्टॉल करें',
+      'profile.installLink': 'मेहमानों के लिए इंस्टॉल लिंक कॉपी करें',
+      'profile.close': 'बंद करें',
+      'profile.signout': 'साइन आउट',
+      'profile.guest': 'आप हमारे सम्मानित <b>अतिथि</b> हैं — यहाँ कार्यक्रम, लाइव अपडेट और अपनी यात्रा देखें।',
+      'profile.admin': 'आप <b>होस्ट (Admin)</b> हैं — आप कार्यक्रम, पिकअप और ड्रॉप तथा अतिथि सूची संभाल सकते हैं।',
+      'common.member': 'सदस्य',
+      'common.cancel': 'रद्द करें',
+      'tour.skip': 'टूर छोड़ें',
+      'tour.back': 'पीछे',
+      'tour.next': 'आगे',
+      'tour.finish': 'टूर समाप्त करें',
+      'tour.step': 'चरण',
+      'tour.of': 'में से',
+      'tour.welcome.title': 'नमस्ते',
+      'tour.welcome.body': 'यह संक्षिप्त मार्गदर्शिका आपको उत्सव का आनंद लेने में मदद करने वाले स्थानों और सुविधाओं के बारे में बताएगी।',
+      'tour.schedule.title': 'आपका उत्सव कार्यक्रम',
+      'tour.schedule.body': 'कार्यक्रम दिन के अनुसार व्यवस्थित है, लाइव या आगामी कार्यक्रम दिखाता है, और हर स्थान का मानचित्र लिंक देता है।',
+      'tour.scheduleDays.title': 'हर दिन देखें',
+      'tour.scheduleDays.body': 'यदि एक से अधिक दिन हैं, तो दिन बटन से उनके बीच जाएं। कार्यक्रम अपने आप अपडेट होता रहता है।',
+      'tour.notifications.title': 'होस्ट की घोषणाएं',
+      'tour.notifications.body': 'लाइव अपडेट यहां दिखेंगे। “Clear” से साझा इतिहास हटाए बिना ये केवल आपके खाते से छिप जाएंगे।',
+      'tour.announce.title': 'घोषणा भेजें',
+      'tour.announce.body': '📣 Announce दबाकर सभी या चुने हुए समूहों के लिए संदेश लिखें, फिर चाहें तो वही संदेश WhatsApp पर साझा करें।',
+      'tour.eventControl.title': 'कार्यक्रम नियंत्रण',
+      'tour.eventControl.body': 'समारोह बनाएं, दर्शक चुनें, और किसी एक को Live करके मेहमानों को सूचना भेजें तथा WhatsApp संदेश तैयार करें।',
+      'tour.pickDrop.title': 'लेना और छोड़ना',
+      'tour.pickDrop.body': 'यात्रा योजनाएं जोड़ें और बदलें, आगमन और प्रस्थान देखें, तथा हर परिवार की प्रगति ट्रैक करें।',
+      'tour.members.title': 'सदस्य और पहुंच',
+      'tour.members.body': 'अतिथि आमंत्रित करें, भूमिका और समूह नाम तय करें, तथा उपलब्ध समूह लेबल संभालें।',
+      'tour.rooms.title': 'कक्ष',
+      'tour.rooms.body': 'ठहरने का स्थान जोड़ें, सदस्यों को कक्ष दें, और कमरे पर टैप करके उसमें रहने वालों को देखें।',
+      'tour.travel.title': 'आपकी यात्रा योजनाएं',
+      'tour.travel.withPlan': 'यहां आगमन की व्यवस्था और प्रस्थान की योजना देखें। यदि विवरण आपकी नवीनतम योजना से मेल नहीं खाते, तो इस स्क्रीन पर दिखाए गए परिवार से संपर्क करें।',
+      'tour.travel.noPlan': 'परिवार द्वारा जोड़ने के बाद आगमन और प्रस्थान की जानकारी यहां दिखाई जाएगी। RSVP की पुष्टि चाहिए हो तो परिवार से संपर्क करें।',
+      'tour.yourRoom.title': 'आपका कक्ष',
+      'tour.yourRoom.body': 'आपका ठहरने का स्थान और कक्ष संख्या हमेशा यहां उपलब्ध है।',
+      'tour.notify.title': 'कोई समारोह न छूटे',
+      'tour.notify.body': 'सूचना बैनर दिखे तो उसे टैप करके सूचनाएं चालू करें। छिपा हो तो शायद सूचनाएं पहले से चालू हैं। यह टूर अनुमति नहीं मांगता।',
+      'tour.profile.title': 'आपकी प्रोफ़ाइल और सहायता',
+      'tour.profile.body': 'अपना खाते देखें, यह टूर फिर चलाएं, ऐप इंस्टॉल गाइड खोलें, या साइन आउट करें।',
+      'tour.summary.title': 'सब तैयार है 🪔',
+      'tour.summary.body': 'बस इतना ही चाहिए। उत्सव के हर पल का आनंद लें!',
+      'welcome.translation': 'वक्रतुण्ड, विशालकाय भगवान गणेश— जिनका तेज करोड़ों सूर्य के समान है— हमारे सभी कार्यों को बाधा-मुक्त करें और सदैव हमारा मंगल करें।',
+      'welcome.admin': 'वापसी पर स्वागत है! यहां से आप कार्यक्रम प्रबंधित और संचालित कर सकते हैं',
+      'welcome.guest': 'हृदय में आनंद के साथ, हम आपका स्वागत करते हैं',
+      'welcome.enter': 'उत्सव में प्रवेश करें',
+    },
+  };
+  let appLanguage = 'en';
+  const normalizeLanguage = (language) => (String(language || '').toLowerCase() === 'hi' ? 'hi' : 'en');
+  const t = (key) => I18N[appLanguage]?.[key] || I18N.en[key] || key;
+  const setAppLanguage = (language) => {
+    appLanguage = normalizeLanguage(language);
+    document.documentElement.lang = appLanguage === 'hi' ? 'hi' : 'en';
+  };
+  const applyNavigationLanguage = () => {
+    document.querySelectorAll('[data-nav-key]').forEach((label) => {
+      label.textContent = t(label.dataset.navKey);
+    });
+  };
+
   const escapeHtml = (value) => String(value ?? '').replaceAll(/[&<>"'`]/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]
   ));
@@ -136,6 +272,7 @@
       roomSearch: '',
       noticeFilter: 'all', // admin notices filter: all | notes | events
       pushId: '',
+      language: 'en',
       eventGroupsDrafts: {},
       memberGroupsDrafts: {},
       familyContact: null, // { name, phone } from Script Properties, if set
@@ -415,6 +552,9 @@
         ? notifications
         : notifications.filter((notice) => matchesAudience(notice.groups, memberGroups))
           .map(guestNotice);
+      const language = normalizeLanguage(data.language);
+      setAppLanguage(language);
+      applyNavigationLanguage();
       // Persist only what offline mode needs: the schedule and a token-free identity.
       persistOfflineSchedule(user.email, isAdmin ? 'Admin' : GUEST_ROLE, visibleItinerary, savedAt);
       storage.set(STORAGE.LAST_USER, { email: user.email, name: user.name, picture: user.picture });
@@ -439,6 +579,7 @@
         myRoom: data.myRoom && typeof data.myRoom === 'object' && data.myRoom.room ? { stay: String(data.myRoom.stay || ''), room: String(data.myRoom.room) } : null,
         broadcastDraft: preserveBroadcastDraft ? Store.state.broadcastDraft : { title: '', body: '', groups: [] },
         pushId: typeof data.pushId === 'string' ? data.pushId : '',
+        language,
         eventGroupsDrafts: {},
         memberGroupsDrafts: {},
         user,
@@ -470,7 +611,9 @@
       storage.remove(STORAGE.CREDENTIAL);
       storage.remove(STORAGE.LAST_USER);
       storage.remove(STORAGE.DATA_CACHE);
-      Store.set({ user: null, role: null, isAdmin: false, loading: false, itinerary: [], logistics: [], members: [], formResponses: null, formGroupsDrafts: {}, myTravel: [], notifications: [], groups: [], knownGroups: [], groupCatalog: [], stayCatalog: [], myRoom: null, roomSearch: '', pushId: '', eventGroupsDrafts: {}, memberGroupsDrafts: {}, openEventControls: new Set(), stayManagerOpen: false, groupManagerOpen: false, memberInviteOpen: false, openMemberGroups: new Set(), broadcastDraft: { title: '', body: '', groups: [] }, familyContact: null, tab: 'schedule', lastSynced: null, ...patch });
+      setAppLanguage('en');
+      applyNavigationLanguage();
+      Store.set({ user: null, role: null, isAdmin: false, loading: false, itinerary: [], logistics: [], members: [], formResponses: null, formGroupsDrafts: {}, myTravel: [], notifications: [], groups: [], knownGroups: [], groupCatalog: [], stayCatalog: [], myRoom: null, roomSearch: '', pushId: '', language: 'en', eventGroupsDrafts: {}, memberGroupsDrafts: {}, openEventControls: new Set(), stayManagerOpen: false, groupManagerOpen: false, memberInviteOpen: false, openMemberGroups: new Set(), broadcastDraft: { title: '', body: '', groups: [] }, familyContact: null, tab: 'schedule', lastSynced: null, ...patch });
     },
 
     deny(email) {
@@ -977,19 +1120,19 @@
             वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
           </p>
           <p class="welcome-line delay-2 mt-2 text-[11px] italic text-ivory-100/70">
-            O Lord Ganesha, who has a curved trunk and a massive body, and whose brilliance is equal to millions of suns — please make all our endeavors free of obstacles, and bless our work always.
+            ${t('welcome.translation')}
           </p>
           <div class="welcome-line delay-3 paisley-divider my-5" aria-hidden="true"></div>
           <h2 id="welcome-title" class="welcome-line delay-3 font-display text-3xl text-ivory-50">स्वागतम्, ${escapeHtml(firstNameOf(user))} ji 🙏</h2>
           <p class="welcome-line delay-3 mt-2 text-sm text-ivory-100/90">
-            ${isAdmin ? 'Welcome back! Here is your central dashboard to manage and run' : 'With joy in our hearts, we welcome you to'}
+            ${isAdmin ? t('welcome.admin') : t('welcome.guest')}
           </p>
           <b class="text-haldi-200">${eventName}</b>
           ${hosts}
           <div class="welcome-line delay-4 mt-6 flex items-center justify-center gap-3 text-2xl" aria-hidden="true">
             <span class="diya">🪔</span><span class="diya delay-1">🪔</span><span class="diya delay-2">🪔</span>
           </div>
-          <button type="button" data-welcome="enter" class="welcome-line delay-4 btn btn-gold mt-6 px-8">Enter the celebration</button>
+          <button type="button" data-welcome="enter" class="welcome-line delay-4 btn btn-gold mt-6 px-8">${t('welcome.enter')}</button>
         </div>`;
       document.body.appendChild(overlay);
       document.body.classList.add('overflow-hidden');
@@ -1037,33 +1180,33 @@
       const s = Store.state;
       const name = escapeHtml(firstNameOf(s.user));
       const steps = [
-        { id: 'welcome', tab: 'schedule', title: `Namaste, ${name} ji 🙏`, body: 'A quick walk-through of the places and tools that will help you enjoy the celebration.' },
-        { id: 'schedule', tab: 'schedule', targets: ['#view [data-tour="schedule-overview"]'], title: 'Your celebration schedule', body: 'The programme is arranged by day, highlights what is Live or Up next, and links each venue to its map.' },
-        { id: 'schedule-days', tab: 'schedule', targets: ['#view [data-tour="schedule-days"]', '#view [data-tour="schedule-overview"]'], title: 'Explore every day', body: 'When more than one day is listed, use the day buttons to jump between them. The schedule refreshes automatically.' },
-        { id: 'notifications', tab: 'notifications', targets: ['#view [data-tour="notifications-overview"]'], title: 'Host announcements', body: 'Live updates appear here. Clear hides them for your account without removing shared history.' },
+        { id: 'welcome', tab: 'schedule', title: `${t('tour.welcome.title')}, ${name} ji 🙏`, body: t('tour.welcome.body') },
+        { id: 'schedule', tab: 'schedule', targets: ['#view [data-tour="schedule-overview"]'], title: t('tour.schedule.title'), body: t('tour.schedule.body') },
+        { id: 'schedule-days', tab: 'schedule', targets: ['#view [data-tour="schedule-days"]', '#view [data-tour="schedule-overview"]'], title: t('tour.scheduleDays.title'), body: t('tour.scheduleDays.body') },
+        { id: 'notifications', tab: 'notifications', targets: ['#view [data-tour="notifications-overview"]'], title: t('tour.notifications.title'), body: t('tour.notifications.body') },
       ];
       if (s.isAdmin) {
         steps.push(
-          { id: 'announce', tab: 'notifications', targets: ['#view [data-tour="announce-fab"]'], title: 'Send an announcement', body: 'Tap 📣 Announce to write a note for everyone or selected groups, then optionally share the same message on WhatsApp.' },
-          { id: 'event-control', tab: 'control', targets: ['#view [data-tour="event-control"]'], title: 'Event Control', body: 'Create ceremonies, choose their audience, then mark one Live to notify guests and prepare a WhatsApp broadcast.' },
-          { id: 'pick-drop', tab: 'pickups', targets: ['#view [data-tour="pick-drop-overview"]'], title: 'Pick-up and drop-off', body: 'Add and edit travel plans, switch between arrivals and departures, and track each family’s progress.' },
-          { id: 'members', tab: 'members', targets: ['#view [data-tour="members-overview"]'], title: 'Members & access', body: 'Invite Atithis, assign roles and group labels, and manage the available group labels.' },
-          { id: 'rooms', tab: 'rooms', targets: ['#view [data-tour="rooms-overview"]'], title: 'Rooms', body: 'Add places of stay, assign members to rooms, and tap any room to see who is staying there.' },
+          { id: 'announce', tab: 'notifications', targets: ['#view [data-tour="announce-fab"]'], title: t('tour.announce.title'), body: t('tour.announce.body') },
+          { id: 'event-control', tab: 'control', targets: ['#view [data-tour="event-control"]'], title: t('tour.eventControl.title'), body: t('tour.eventControl.body') },
+          { id: 'pick-drop', tab: 'pickups', targets: ['#view [data-tour="pick-drop-overview"]'], title: t('tour.pickDrop.title'), body: t('tour.pickDrop.body') },
+          { id: 'members', tab: 'members', targets: ['#view [data-tour="members-overview"]'], title: t('tour.members.title'), body: t('tour.members.body') },
+          { id: 'rooms', tab: 'rooms', targets: ['#view [data-tour="rooms-overview"]'], title: t('tour.rooms.title'), body: t('tour.rooms.body') },
         );
       } else {
         steps.push({
           id: 'travel', tab: 'travel', targets: ['#view [data-tour="travel-overview"]'],
-          title: 'Your travel plans',
+          title: t('tour.travel.title'),
           body: s.myTravel.length
-            ? 'Check your arrival pick-up and departure drop here. If the details do not match your latest plan, contact the family shown on this screen.'
-            : 'Your arrival and departure details will appear here once the family adds them. If you need to confirm your RSVP, please contact the family.',
+            ? t('tour.travel.withPlan')
+            : t('tour.travel.noPlan'),
         });
-        if (s.myRoom) steps.push({ id: 'rooms', tab: 'rooms', targets: ['#view [data-tour="rooms-overview"]'], title: 'Your room', body: 'Your place of stay and room number are always here.' });
+        if (s.myRoom) steps.push({ id: 'rooms', tab: 'rooms', targets: ['#view [data-tour="rooms-overview"]'], title: t('tour.yourRoom.title'), body: t('tour.yourRoom.body') });
       }
       steps.push(
-        { id: 'notify', tab: 'schedule', targets: ['[data-tour="notification-opt-in"]'], title: 'Never miss a ceremony', body: 'Use the notification banner to opt in if it is shown. If it is hidden, notifications may already be enabled. This tour never opens a permission prompt.' },
-        { id: 'profile', tab: 'schedule', targets: ['#account-btn'], title: 'Your profile and help', body: 'See your account, replay this tour, open the install guide, or sign out.' },
-        { id: 'summary', tab: 'schedule', title: 'You’re all set 🪔', body: 'That is everything you need. Enjoy every moment of the celebration!' },
+        { id: 'notify', tab: 'schedule', targets: ['[data-tour="notification-opt-in"]'], title: t('tour.notify.title'), body: t('tour.notify.body') },
+        { id: 'profile', tab: 'schedule', targets: ['#account-btn'], title: t('tour.profile.title'), body: t('tour.profile.body') },
+        { id: 'summary', tab: 'schedule', title: t('tour.summary.title'), body: t('tour.summary.body') },
       );
       return steps;
     },
@@ -1099,15 +1242,15 @@
           class="tour-card absolute left-4 right-4 sm:left-1/2 sm:right-auto sm:w-96 sm:-translate-x-1/2 rounded-3xl bg-ivory-50 p-5 shadow-lift ring-1 ring-haldi-300">
           <div class="flex items-center justify-between">
             <p data-tour="count" class="eyebrow"></p>
-            <button type="button" data-tour="skip" class="text-xs font-semibold text-ink-500 underline-offset-2 hover:underline">Skip tour</button>
+            <button type="button" data-tour="skip" class="text-xs font-semibold text-ink-500 underline-offset-2 hover:underline">${t('tour.skip')}</button>
           </div>
           <h3 id="tour-title" class="mt-1 font-display text-xl text-kumkum-700"></h3>
           <p id="tour-body" class="mt-1 text-sm text-ink-600"></p>
           <div class="mt-4 flex items-center justify-between gap-3">
             <div data-tour="dots" class="flex gap-1.5" aria-hidden="true"></div>
             <div class="flex gap-2">
-              <button type="button" data-tour="back" class="btn btn-ghost btn-sm">Back</button>
-              <button type="button" data-tour="next" class="btn btn-primary btn-sm">Next</button>
+              <button type="button" data-tour="back" class="btn btn-ghost btn-sm">${t('tour.back')}</button>
+                <button type="button" data-tour="next" class="btn btn-primary btn-sm">${t('tour.next')}</button>
             </div>
           </div>
         </div>`;
@@ -1143,12 +1286,12 @@
       if (step.tab && Store.state.tab !== step.tab) Store.set({ tab: step.tab });
       root.querySelector('#tour-title').innerHTML = step.title; // titles are escaped in buildSteps
       root.querySelector('#tour-body').textContent = step.body;
-      root.querySelector('[data-tour="count"]').textContent = `Step ${this.index + 1} of ${this.steps.length}`;
+      root.querySelector('[data-tour="count"]').textContent = `${t('tour.step')} ${this.index + 1} ${t('tour.of')} ${this.steps.length}`;
       root.dataset.stepId = step.id;
       root.dataset.stepTab = step.tab || Store.state.tab;
       root.querySelector('[data-tour="back"]').classList.toggle('invisible', this.index === 0);
       const next = root.querySelector('[data-tour="next"]');
-      next.textContent = this.index === this.steps.length - 1 ? 'Finish tour' : 'Next';
+      next.textContent = this.index === this.steps.length - 1 ? t('tour.finish') : t('tour.next');
       next.dataset.idleText = next.textContent;
       const targetSelector = this.targetFor(step);
       root.dataset.stepTarget = targetSelector;
@@ -2110,7 +2253,7 @@
       $('#account-avatar').innerHTML = picture
         ? `<img src="${escapeHtml(picture)}" alt="" referrerpolicy="no-referrer" class="w-7 h-7 rounded-full ring-2 ring-haldi-300" />`
         : escapeHtml(String(s.user.name || s.user.email || '?')[0].toUpperCase());
-      $('#account-label').textContent = s.role || 'Member';
+      $('#account-label').textContent = s.role || t('common.member');
     }
 
     $('#banner-offline').classList.toggle('hidden', s.online);
@@ -2124,6 +2267,7 @@
   }
 
   function renderNav(s, signedIn) {
+    applyNavigationLanguage();
     const roomsTab = s.isAdmin || !!s.myRoom;
     if ((!s.isAdmin && ADMIN_TABS.has(s.tab)) || (s.isAdmin && GUEST_TABS.has(s.tab)) || (s.tab === 'rooms' && !roomsTab)) s.tab = 'schedule';
     const guestCols = roomsTab ? 'grid-cols-4' : 'grid-cols-3';
@@ -2310,6 +2454,18 @@
       } finally {
         Store.setPending(key, false);
       }
+    },
+
+    async updateLanguage(language) {
+      const next = normalizeLanguage(language);
+      const data = await this.run(`language:${next}`, () => Api.post('updateLanguage', { language: next }));
+      if (!data) return;
+      setAppLanguage(data.language);
+      Store.set({ language: data.language });
+      applyNavigationLanguage();
+      const openAccount = (this.openAccount);
+      if (typeof openAccount === 'function') openAccount();
+      Toast.show(next === 'hi' ? 'भाषा हिन्दी पर बदल गई।' : 'Language changed to English.', 'success');
     },
 
     async deleteEvent(eventId) {
@@ -2884,15 +3040,23 @@
             <p class="text-sm text-ink-500 truncate">${escapeHtml(s.user.email)}</p>
           </div>
         </div>
-        <p class="mt-4 text-sm text-ink-700">${s.isAdmin ? 'You are a <b>host (Admin)</b> — you can run the schedule, pick-ups &amp; drops and the guest list.' : 'You are our honoured <b>guest</b> — follow the schedule, live updates and your travel right here.'}</p>
-        <button data-modal="tour" class="btn btn-ghost w-full mt-4">🪔 Replay the welcome tour</button>
-        ${isStandalone() ? '' : '<button data-modal="install" class="btn btn-ghost w-full mt-2">📲 Install this app</button>'}
-        ${s.isAdmin ? '<button data-modal="install-link" class="btn btn-ghost w-full mt-2">🔗 Copy the install link for guests</button>' : ''}
+        <p class="mt-4 text-sm text-ink-700">${s.isAdmin ? t('profile.admin') : t('profile.guest')}</p>
+        <label class="block mt-4 text-xs font-semibold text-ink-500" for="profile-language">${t('profile.language')}</label>
+        <select id="profile-language" class="input mt-1 w-full">
+          <option value="en" ${s.language === 'en' ? 'selected' : ''}>${t('profile.english')}</option>
+          <option value="hi" ${s.language === 'hi' ? 'selected' : ''}>${t('profile.hindi')}</option>
+        </select>
+        <button data-modal="tour" class="btn btn-ghost w-full mt-4">🪔 ${t('profile.tour')}</button>
+        ${isStandalone() ? '' : `<button data-modal="install" class="btn btn-ghost w-full mt-2">📲 ${t('profile.install')}</button>`}
+        ${s.isAdmin ? `<button data-modal="install-link" class="btn btn-ghost w-full mt-2">🔗 ${t('profile.installLink')}</button>` : ''}
         <div class="grid grid-cols-2 gap-2 mt-2">
-          <button data-modal="cancel" class="btn btn-ghost">Close</button>
-          <button data-modal="signout" class="btn btn-danger">Sign out</button>
+          <button data-modal="cancel" class="btn btn-ghost">${t('profile.close')}</button>
+          <button data-modal="signout" class="btn btn-danger">${t('profile.signout')}</button>
         </div>`, {
         onMount: (root) => {
+          root.querySelector('#profile-language')?.addEventListener('change', (event) => {
+            void Actions.updateLanguage(event.target.value);
+          });
           root.querySelector('[data-modal="cancel"]').addEventListener('click', () => Modal.close());
           root.querySelector('[data-modal="tour"]').addEventListener('click', () => { Modal.close(); setTimeout(() => Tour.start({ replay: true }), 50); });
           root.querySelector('[data-modal="signout"]').addEventListener('click', () => Auth.signOut());

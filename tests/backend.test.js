@@ -53,6 +53,16 @@ test('client-claimed email must match the verified token', () => {
   assert.equal(out.code, 'FORBIDDEN');
 });
 
+test('language: defaults to English, persists per member, and rejects unknown values', () => {
+  const b = withViewer();
+  assert.equal(b.call(VIEWER, 'session').data.language, 'en');
+  assert.equal(b.call(VIEWER, 'updateLanguage', { language: 'hi' }).data.language, 'hi');
+  assert.equal(b.call(VIEWER, 'session').data.language, 'hi');
+  assert.equal(b.call(ADMIN, 'session').data.language, 'en');
+  assert.equal(b.call(VIEWER, 'updateLanguage', { language: 'fr' }).code, 'BAD_REQUEST');
+  assert.equal(b.call(VIEWER, 'session').data.language, 'hi');
+});
+
 test('viewer session contains the schedule only', () => {
   const out = withViewer().call(VIEWER, 'session');
   assert.equal(out.ok, true);
@@ -220,7 +230,7 @@ test('tour: works on a legacy Members sheet with no tour columns and only touche
   assert.equal(out.ok, true);
   assert.equal(out.data.tourStatus, 'Skipped');
   const [header, adminRow, viewerRow] = b.sheets.Members.data;
-  assert.deepEqual(header, ['Email', 'Role', 'AddedBy', 'AddedDate', 'TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name']);
+  assert.deepEqual(header, ['Email', 'Role', 'AddedBy', 'AddedDate', 'TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name', 'Language']);
   assert.equal(viewerRow[4], 'Skipped');
   assert.equal(Object.prototype.toString.call(viewerRow[5]), '[object Date]');
   assert.ok(adminRow[4] === undefined || adminRow[4] === '', 'other members untouched');
@@ -248,7 +258,7 @@ test('setup: creates missing tabs and headers on an empty workbook', () => {
   const b = createBackend({ members: [], overrides: { Itinerary: null, Logistics: null, Members: null, AuditLog: null } });
   b.sandbox.setup();
   assert.deepEqual(b.sheets.Itinerary.data[0], ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status', 'MapLink', 'Group']);
-  assert.deepEqual(b.sheets.Members.data[0], ['Email', 'Role', 'AddedBy', 'AddedDate', 'TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name']);
+  assert.deepEqual(b.sheets.Members.data[0], ['Email', 'Role', 'AddedBy', 'AddedDate', 'TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name', 'Language']);
   assert.deepEqual(b.sheets.Notifications.data[0], ['Timestamp', 'Title', 'Message', 'EventID', 'Groups', 'SentBy', 'PushStatus']);
   assert.deepEqual(b.sheets.Groups?.data?.[0], ['Label', 'Status']);
   assert.deepEqual(b.sheets.Stays?.data?.[0], ['Label', 'Status']);
@@ -373,9 +383,10 @@ test('setup: existing data is preserved; missing columns appended; only blank ce
   assert.notEqual(JSON.stringify(it), before);
 
   const m = b.sheets.Members.data;
-  assert.deepEqual(m[0].slice(4), ['TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name'], 'new columns appended to the right');
+  assert.deepEqual(m[0].slice(4), ['TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name', 'Language'], 'new columns appended to the right');
   assert.equal(m[2][1], 'Atithi', 'blank role defaulted');
   assert.equal(m[1][4], 'Pending');
+  assert.equal(m[1][11], 'en', 'blank language defaults to English');
   assert.equal(m.length, 3, 'owner not re-seeded when Members already has people');
   assert.match(summary, /added columns TourStatus, TourCompletedAt, Groups, NotificationsClearedAt/);
   assert.equal(b.audit().at(-1)[2], 'Schema');
