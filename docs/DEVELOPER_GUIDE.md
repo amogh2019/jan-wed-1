@@ -30,6 +30,8 @@ An **invite-only, festive PWA** for a 3-day event, hosted for free on GitHub Pag
 | `backend/Code.gs` | Entire backend. Paste into the Sheet's Apps Script editor. |
 | `types/globals.d.ts` | Editor-only type hints (GSI `google`, `Guest` rows, form fields) for IDE inspections. Not loaded by the browser. |
 | `tests/` | `gas-harness.js` (runs Code.gs in Node with fake sheets), `backend.test.js`, `rooms.test.js` (places of stay & room assignment), `config-sync.test.js` (app name in sync), `e2e.smoke.js` (Playwright). |
+| `features/` | Root-level feature architecture, phases, API/data/test specifications. |
+| `docs/plans/` | Design and implementation records for feature work. |
 
 ## 3. Google Sheet data model
 
