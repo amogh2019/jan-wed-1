@@ -203,6 +203,8 @@ Do these in order (each step is reversible until the last):
 - Copy tone: warm, hosting-guests ("ji", "Welcome", "We're so glad you're here").
 
 ## 11. Changelog
+- **v1.8.24** Hindi language mode now translates app-authored page descriptions and common controls across Schedule, travel, rooms, notices and member views. Sheet-derived names, titles, locations and notice text remain unchanged. Cache `v1.8.24`.
+- **v1.8.23** Hindi language mode now translates tab/page headings, including Schedule, Notices, Event Control, Pick & Drop, My Travel, Members, Rooms and My Room. Cache `v1.8.23`.
 - **v1.8.22** Hindi language mode now includes the welcome splash and the complete role-specific guided tour. Tour titles, body copy and controls use the same frontend dictionary and English fallback. Cache `v1.8.22`.
 - **v1.8.21** Added an English/Hindi profile language switch. `Members.Language` is an optional additive sheet column (`en` default); `updateLanguage` changes only the caller's preference. Frontend UI copy uses a curated key-based dictionary with English fallback, while all Sheet-sourced event, travel, name and notice data remains English. Cache `v1.8.21`.
 - **v1.8.20** Gift progress distinguishes unique families gifted from the extra-gift total: the first pill shows family count, while the remaining pill shows ungifted families.

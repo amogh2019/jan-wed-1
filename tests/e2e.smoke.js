@@ -844,6 +844,9 @@ async function assertTourStep(page, id, tab, target = null) {
     assert(await page.textContent('[data-nav-key="nav.schedule"]') === 'कार्यक्रम', 'profile language switch translates app navigation');
     assert(backend.members.find((m) => m.email === 'viewer@gmail.com').language === 'hi', 'profile language preference persists in the mock member');
     await page.click('[data-modal="cancel"]');
+    await page.click('[data-tab="travel"]');
+    assert(await page.textContent('#view h2') === 'मेरी यात्रा', 'Hindi mode translates the My Travel page heading');
+    await page.click('[data-tab="schedule"]');
     await page.click('#account-btn');
     await page.click('[data-modal="tour"]');
     await page.waitForSelector('#tour-root');
@@ -852,6 +855,10 @@ async function assertTourStep(page, id, tab, target = null) {
     assert((await page.textContent('[data-tour="next"]')) === 'आगे', 'Hindi tour next button is translated');
     await page.click('[data-tour="skip"]');
     await page.waitForSelector('#tour-root', { state: 'detached' });
+    await page.click('#account-btn');
+    await page.selectOption('#profile-language', 'en');
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    await page.click('[data-modal="cancel"]');
 
     await page.click('[data-tab="notifications"]');
     await page.waitForSelector('#view >> text=Welcome is live');

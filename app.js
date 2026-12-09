@@ -42,6 +42,21 @@
       'nav.travel': 'My Travel',
       'nav.members': 'Members',
       'nav.rooms': 'Rooms',
+      'nav.myRoom': 'My Room',
+      'page.controlEyebrow': 'Host console',
+      'page.controlTitle': 'Event Control',
+      'page.pickupsEyebrow': 'Arrivals & departures',
+      'page.pickupsTitle': 'Pick & Drop',
+      'page.travelEyebrow': 'Your journey',
+      'page.travelTitle': 'My Travel',
+      'page.membersEyebrow': 'Guest list',
+      'page.membersTitle': 'Members & access',
+      'page.notificationsEyebrow': 'Announcements from the hosts',
+      'page.notificationsTitle': 'Notifications',
+      'page.roomsEyebrow': 'Stay & rooms',
+      'page.roomsTitle': 'Rooms',
+      'page.myRoomEyebrow': 'Your stay',
+      'page.myRoomTitle': 'My Room',
       'profile.language': 'Language',
       'profile.english': 'English',
       'profile.hindi': 'Hindi',
@@ -54,6 +69,90 @@
       'profile.admin': 'You are a <b>host (Admin)</b> — you can run the schedule, pick-ups & drops and the guest list.',
       'common.member': 'Member',
       'common.cancel': 'Cancel',
+      'members.groupLabels': 'Group labels',
+      'members.added': 'added',
+      'members.description': 'Create labels for member access and ceremony audiences. Archiving keeps current assignments but prevents new ones.',
+      'members.invite': 'Invite a member',
+      'members.newAccess': 'New access',
+      'members.googleEmail': 'Google email',
+      'members.role': 'Access role',
+      'members.groupsOptional': 'Guest groups (optional)',
+      'members.directory': 'Member directory',
+      'members.find': 'Find a member',
+      'members.search': 'Search by email or name…',
+      'members.addMember': 'Add member',
+      'members.you': 'You',
+      'members.addedBy': 'Added by',
+      'members.remove': 'Remove',
+      'notifications.clear': 'Clear',
+      'common.tryAgain': 'Try again',
+      'common.loading': 'Working',
+      'common.everyone': 'Everyone',
+      'common.pending': 'Pending',
+      'common.live': 'Live',
+      'common.completed': 'Completed',
+      'common.upcoming': 'Upcoming',
+      'common.day': 'Day',
+      'common.refresh': 'Refresh',
+      'common.close': 'Close',
+      'common.clear': 'Clear',
+      'common.search': 'Search',
+      'common.add': 'Add',
+      'common.edit': 'Edit',
+      'common.save': 'Save',
+      'common.remove': 'Remove',
+      'common.archive': 'Archive',
+      'common.arrival': 'Arrival',
+      'common.departure': 'Departure',
+      'common.mode': 'Mode',
+      'schedule.welcome': 'Namaste',
+      'schedule.welcomeBody': 'We’re delighted to celebrate with you. Here’s everything planned for you.',
+      'schedule.done': 'ceremonies done',
+      'schedule.progress': 'Celebration progress',
+      'schedule.happening': 'Happening now',
+      'schedule.takeMe': 'Take me there',
+      'schedule.upNext': 'Up next',
+      'schedule.thankyou': 'Dhanyavaad!',
+      'schedule.farewell': 'Thank you for making this celebration so special. Safe travels home — with our love and blessings.',
+      'schedule.loadError': 'We couldn’t load the schedule',
+      'schedule.preparingTitle': 'The programme is being prepared',
+      'schedule.preparingBody': 'Our families are finalising the schedule — it will bloom right here soon.',
+      'schedule.jumpDay': 'Jump to day',
+      'schedule.tba': 'TBA',
+      'travel.pickup': 'Pick-up',
+      'travel.drop': 'Drop',
+      'travel.gift': 'Gift',
+      'travel.add': 'Add a guest’s travel',
+      'travel.search': 'Search name, contact, mode, email…',
+      'travel.searchLabel': 'Search travel plans',
+      'travel.offline': 'You’re offline',
+      'travel.offlineBody': 'Connect to the internet to see your pick-up and drop.',
+      'travel.noPlans': 'No travel plans yet',
+      'travel.noPlansBody': 'Once the family adds your arrival, your pick-up and drop will show up here.',
+      'travel.plansChanged': 'Plans changed? Please let us know',
+      'travel.call': 'Call',
+      'travel.pickupArrival': 'Pick-up on arrival',
+      'travel.dropDeparture': 'Drop on departure',
+      'travel.travelling': 'Travelling by',
+      'travel.weCall': 'we’ll call',
+      'travel.arrivalsDepartures': 'Arrivals & departures',
+      'room.place': 'Place of Stay',
+      'room.myPlace': 'My Place of Stay',
+      'room.room': 'Room',
+      'room.confirm': 'To be confirmed',
+      'room.help': 'Need help with your room? Please reach out to the family.',
+      'room.none': 'No room assigned yet',
+      'room.noneBody': 'Your room will appear here once the family assigns it.',
+      'room.assigned': 'Assigned',
+      'room.unassigned': 'Unassigned',
+      'room.places': 'Places of stay',
+      'room.added': 'added',
+      'room.guest': 'guest',
+      'room.guests': 'guests',
+      'room.description': 'Hotels, homes or guest houses. Archiving keeps current rooms but prevents new assignments.',
+      'notifications.empty': 'When a host shares an event update, it will appear here.',
+      'notifications.clear': 'Clear',
+      'notifications.noFilter': 'Nothing in this filter yet.',
       'tour.skip': 'Skip tour',
       'tour.back': 'Back',
       'tour.next': 'Next',
@@ -102,6 +201,21 @@
       'nav.travel': 'मेरी यात्रा',
       'nav.members': 'सदस्य',
       'nav.rooms': 'कक्ष',
+      'nav.myRoom': 'मेरा कक्ष',
+      'page.controlEyebrow': 'होस्ट कंसोल',
+      'page.controlTitle': 'कार्यक्रम नियंत्रण',
+      'page.pickupsEyebrow': 'आगमन और प्रस्थान',
+      'page.pickupsTitle': 'लेना और छोड़ना',
+      'page.travelEyebrow': 'आपकी यात्रा',
+      'page.travelTitle': 'मेरी यात्रा',
+      'page.membersEyebrow': 'अतिथि सूची',
+      'page.membersTitle': 'सदस्य और पहुंच',
+      'page.notificationsEyebrow': 'होस्ट की घोषणाएं',
+      'page.notificationsTitle': 'सूचनाएं',
+      'page.roomsEyebrow': 'ठहरने का स्थान और कक्ष',
+      'page.roomsTitle': 'कक्ष',
+      'page.myRoomEyebrow': 'आपका ठहराव',
+      'page.myRoomTitle': 'मेरा कक्ष',
       'profile.language': 'भाषा',
       'profile.english': 'English',
       'profile.hindi': 'हिन्दी',
@@ -114,6 +228,89 @@
       'profile.admin': 'आप <b>होस्ट (Admin)</b> हैं — आप कार्यक्रम, पिकअप और ड्रॉप तथा अतिथि सूची संभाल सकते हैं।',
       'common.member': 'सदस्य',
       'common.cancel': 'रद्द करें',
+      'members.groupLabels': 'समूह नाम',
+      'members.added': 'जोड़े गए',
+      'members.description': 'सदस्य पहुंच और समारोह दर्शकों के लिए नाम बनाएं। संग्रहित करने से मौजूदा समूह सुरक्षित रहते हैं, लेकिन नई नियुक्ति नहीं हो सकती।',
+      'members.invite': 'सदस्य आमंत्रित करें',
+      'members.newAccess': 'नई पहुंच',
+      'members.googleEmail': 'Google ईमेल',
+      'members.role': 'पहुंच भूमिका',
+      'members.groupsOptional': 'मेहमान समूह (वैकल्पिक)',
+      'members.directory': 'सदस्य सूची',
+      'members.find': 'सदस्य खोजें',
+      'members.search': 'ईमेल या नाम से खोजें…',
+      'members.addMember': 'सदस्य जोड़ें',
+      'members.you': 'आप',
+      'members.addedBy': 'द्वारा जोड़ा गया',
+      'members.remove': 'हटाएं',
+      'common.tryAgain': 'फिर कोशिश करें',
+      'common.loading': 'कार्य चल रहा है',
+      'common.everyone': 'सभी',
+      'common.pending': 'लंबित',
+      'common.live': 'लाइव',
+      'common.completed': 'पूर्ण',
+      'common.upcoming': 'आगामी',
+      'common.day': 'दिन',
+      'common.refresh': 'रीफ्रेश',
+      'common.close': 'बंद करें',
+      'common.clear': 'साफ़ करें',
+      'common.search': 'खोजें',
+      'common.add': 'जोड़ें',
+      'common.edit': 'संपादित करें',
+      'common.save': 'सहेजें',
+      'common.remove': 'हटाएं',
+      'common.archive': 'संग्रहित करें',
+      'common.arrival': 'आगमन',
+      'common.departure': 'प्रस्थान',
+      'common.mode': 'यात्रा का प्रकार',
+      'schedule.welcome': 'नमस्ते',
+      'schedule.welcomeBody': 'आपके साथ उत्सव मनाकर हमें अत्यंत आनंद है। आपके लिए पूरी योजना यहां है।',
+      'schedule.done': 'समारोह पूरे हुए',
+      'schedule.progress': 'उत्सव की प्रगति',
+      'schedule.happening': 'अभी चल रहा है',
+      'schedule.takeMe': 'यहां ले चलें',
+      'schedule.upNext': 'आगामी',
+      'schedule.thankyou': 'धन्यवाद!',
+      'schedule.farewell': 'इस उत्सव को इतना खास बनाने के लिए धन्यवाद। प्रेम और आशीर्वाद के साथ घर के लिए सुरक्षित यात्रा।',
+      'schedule.loadError': 'कार्यक्रम लोड नहीं हो सका',
+      'schedule.preparingTitle': 'कार्यक्रम तैयार किया जा रहा है',
+      'schedule.preparingBody': 'परिवार कार्यक्रम को अंतिम रूप दे रहे हैं — यह जल्द यहां दिखाई देगा।',
+      'schedule.jumpDay': 'दिन पर जाएं',
+      'schedule.tba': 'घोषणा बाकी',
+      'travel.pickup': 'लेना',
+      'travel.drop': 'छोड़ना',
+      'travel.gift': 'उपहार',
+      'travel.add': 'मेहमान की यात्रा जोड़ें',
+      'travel.search': 'नाम, संपर्क, प्रकार या ईमेल खोजें…',
+      'travel.searchLabel': 'यात्रा योजनाएं खोजें',
+      'travel.offline': 'आप ऑफ़लाइन हैं',
+      'travel.offlineBody': 'पिकअप और ड्रॉप देखने के लिए इंटरनेट से जुड़ें।',
+      'travel.noPlans': 'अभी कोई यात्रा योजना नहीं',
+      'travel.noPlansBody': 'परिवार आगमन जोड़ने के बाद यहां पिकअप और ड्रॉप की जानकारी दिखाई जाएगी।',
+      'travel.plansChanged': 'योजना बदली है? कृपया हमें बताएं',
+      'travel.call': 'कॉल करें',
+      'travel.pickupArrival': 'आगमन पर लेने की व्यवस्था',
+      'travel.dropDeparture': 'प्रस्थान पर छोड़ने की व्यवस्था',
+      'travel.travelling': 'यात्रा का माध्यम',
+      'travel.weCall': 'हम कॉल करेंगे',
+      'travel.arrivalsDepartures': 'आगमन और प्रस्थान',
+      'room.place': 'ठहरने का स्थान',
+      'room.myPlace': 'मेरी जगह',
+      'room.room': 'कक्ष',
+      'room.confirm': 'पुष्टि बाकी',
+      'room.help': 'कक्ष में सहायता चाहिए? कृपया परिवार से संपर्क करें।',
+      'room.none': 'अभी कक्ष तय नहीं हुआ',
+      'room.noneBody': 'परिवार कक्ष तय करने के बाद यह जानकारी यहां दिखाई जाएगी।',
+      'room.assigned': 'निर्धारित',
+      'room.unassigned': 'निर्धारित नहीं',
+      'room.places': 'ठहरने के स्थान',
+      'room.added': 'जोड़े गए',
+      'room.guest': 'मेहमान',
+      'room.guests': 'मेहमान',
+      'room.description': 'होटल, घर या अतिथि गृह। संग्रह करने से मौजूदा कक्ष सुरक्षित रहते हैं, लेकिन नई नियुक्ति नहीं हो सकती।',
+      'notifications.empty': 'होस्ट कोई कार्यक्रम अपडेट साझा करेगा तो वह यहां दिखाई देगा।',
+      'notifications.clear': 'साफ़ करें',
+      'notifications.noFilter': 'इस फ़िल्टर में अभी कोई सूचना नहीं है।',
       'tour.skip': 'टूर छोड़ें',
       'tour.back': 'पीछे',
       'tour.next': 'आगे',
@@ -162,6 +359,13 @@
     appLanguage = normalizeLanguage(language);
     document.documentElement.lang = appLanguage === 'hi' ? 'hi' : 'en';
   };
+  const uiLocale = () => (appLanguage === 'hi' ? 'hi-IN' : 'en-IN');
+  const uiStatus = (status) => ({
+    Upcoming: t('common.upcoming'),
+    Live: t('common.live'),
+    Completed: t('common.completed'),
+    Pending: t('common.pending'),
+  }[status] || status);
   const applyNavigationLanguage = () => {
     document.querySelectorAll('[data-nav-key]').forEach((label) => {
       label.textContent = t(label.dataset.navKey);
@@ -199,7 +403,7 @@
     if (!value) return '—';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return String(value);
-    return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleString(uiLocale(), { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   };
 
   const timeAgo = (date) => {
@@ -1400,10 +1604,14 @@
     'Picked Up': 'bg-mehndi-100 text-mehndi-800 ring-mehndi-300',
     'Dropped Off': 'bg-mehndi-100 text-mehndi-800 ring-mehndi-300',
   };
-  const STATUS_LABEL = { Live: 'Live now', Completed: '✓ Completed' };
+  const STATUS_LABEL = {
+    Live: () => appLanguage === 'hi' ? 'लाइव' : 'Live now',
+    Completed: () => appLanguage === 'hi' ? '✓ पूर्ण' : '✓ Completed',
+    Upcoming: () => t('common.upcoming'),
+  };
 
   const badge = (status) => `<span class="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${STATUS_STYLES[status] || STATUS_STYLES.Upcoming}">
-      ${status === 'Live' ? '<span class="w-1.5 h-1.5 rounded-full bg-ivory-50 animate-pulse"></span>' : ''}${escapeHtml(STATUS_LABEL[status] || status)}</span>`;
+      ${status === 'Live' ? '<span class="w-1.5 h-1.5 rounded-full bg-ivory-50 animate-pulse"></span>' : ''}${escapeHtml(typeof STATUS_LABEL[status] === 'function' ? STATUS_LABEL[status]() : uiStatus(status))}</span>`;
 
   const pendingAttrs = (key) => (Store.isPending(key) ? 'aria-busy="true"' : '');
   const spinnerOr = (key, label) => (Store.isPending(key)
@@ -1451,11 +1659,11 @@
         <section data-tour="schedule-overview" class="card relative overflow-hidden p-5 bg-gradient-to-br from-ivory-50 via-haldi-50 to-marigold-50">
           <div class="mandala-layer mandala-hero" aria-hidden="true"></div>
           <p class="relative eyebrow"><span lang="hi">${g.hi}</span> · ${g.en}</p>
-          <h2 class="relative mt-1 font-display text-2xl text-kumkum-700">Namaste, ${escapeHtml(firstNameOf(s.user))} ji 🙏</h2>
-          <p class="relative mt-1 text-sm text-ink-600">We’re delighted to celebrate with you. Here’s everything planned for you.</p>
+          <h2 class="relative mt-1 font-display text-2xl text-kumkum-700">${t('schedule.welcome')}, ${escapeHtml(firstNameOf(s.user))} ji 🙏</h2>
+          <p class="relative mt-1 text-sm text-ink-600">${t('schedule.welcomeBody')}</p>
           ${total ? `
           <div class="relative mt-4">
-            <div class="flex justify-between text-[11px] font-semibold text-ink-500"><span>${done} of ${total} ceremonies done</span><span>${pct}%</span></div>
+            <div class="flex justify-between text-[11px] font-semibold text-ink-500"><span>${done} / ${total} ${t('schedule.done')}</span><span>${pct}%</span></div>
             <div class="mt-1 h-1.5 rounded-full bg-haldi-100 overflow-hidden" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Celebration progress">
               <div class="h-full rounded-full bg-gradient-to-r from-marigold-400 to-kumkum-500 transition-all w-0" data-progress="${pct}"></div>
             </div>
@@ -1469,14 +1677,14 @@
           <div class="mandala-layer opacity-60" aria-hidden="true"></div>
           <p class="relative flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.2em] text-haldi-200">
             <span class="relative flex w-2.5 h-2.5"><span class="absolute inset-0 rounded-full bg-haldi-300 animate-ping"></span><span class="relative w-2.5 h-2.5 rounded-full bg-haldi-300"></span></span>
-            Happening now
+            ${t('schedule.happening')}
           </p>
           <h2 class="relative mt-1 font-display text-2xl">${escapeHtml(e.title)}</h2>
           <p class="relative mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ivory-100">
             <span class="inline-flex items-center gap-1">${clock}${escapeHtml(e.time || 'Now')}</span>
             ${e.location ? `<span class="inline-flex items-center gap-1">${pin}${escapeHtml(e.location)}</span>` : ''}
           </p>
-          ${e.location ? `<a href="${escapeHtml(mapsLink(e))}" class="relative btn btn-gold btn-sm mt-4">Take me there</a>` : ''}
+          ${e.location ? `<a href="${escapeHtml(mapsLink(e))}" class="relative btn btn-gold btn-sm mt-4">${t('schedule.takeMe')}</a>` : ''}
         </section>`).join('');
     },
 
@@ -1485,7 +1693,7 @@
       if (!next) return '';
       return `
         <section id="tour-next-up" class="card p-4 border-l-4 border-marigold-400">
-          <p class="eyebrow">Up next</p>
+          <p class="eyebrow">${t('schedule.upNext')}</p>
           <div class="mt-1 flex items-start justify-between gap-3">
             <div class="min-w-0">
               <h3 class="font-display text-lg text-kumkum-700">${escapeHtml(next.title)}</h3>
@@ -1503,8 +1711,8 @@
         <section class="card relative overflow-hidden p-6 text-center">
           <div class="mandala-layer" aria-hidden="true"></div>
           <p class="relative text-3xl" aria-hidden="true">🙏</p>
-          <h3 class="relative mt-1 font-display text-xl text-kumkum-700">Dhanyavaad!</h3>
-          <p class="relative mt-1 text-sm text-ink-600">Thank you for making this celebration so special. Safe travels home — with our love and blessings.</p>
+          <h3 class="relative mt-1 font-display text-xl text-kumkum-700">${t('schedule.thankyou')}</h3>
+          <p class="relative mt-1 text-sm text-ink-600">${t('schedule.farewell')}</p>
         </section>`;
     },
   };
@@ -1516,19 +1724,19 @@
       }
       if (s.error && !s.itinerary.length) {
         return `<div class="card p-6 text-center">
-            <p class="font-display text-xl text-kumkum-700">We couldn’t load the schedule</p>
+            <p class="font-display text-xl text-kumkum-700">${t('schedule.loadError')}</p>
             <p class="text-sm text-ink-500 mt-1">${escapeHtml(s.error)}</p>
-            <button data-action="refresh" class="btn btn-primary mt-4">Try again</button>
+            <button data-action="refresh" class="btn btn-primary mt-4">${t('common.tryAgain')}</button>
           </div>`;
       }
       if (!s.itinerary.length) {
-        return `<div class="space-y-4">${ScheduleParts.hero(s)}${emptyState('🌼', 'The programme is being prepared', 'Our families are finalising the schedule — it will bloom right here soon.')}</div>`;
+        return `<div class="space-y-4">${ScheduleParts.hero(s)}${emptyState('🌼', t('schedule.preparingTitle'), t('schedule.preparingBody'))}</div>`;
       }
 
       const live = s.itinerary.filter((e) => e.status === 'Live');
       const days = Object.entries(groupByDay(s.itinerary));
       const chips = days.length > 1 ? `
-        <nav id="tour-days" data-tour="schedule-days" aria-label="Jump to day" class="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
+        <nav id="tour-days" data-tour="schedule-days" aria-label="${t('schedule.jumpDay')}" class="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
           ${days.map(([day, events], i) => {
             const hasLive = events.some((e) => e.status === 'Live');
             const allDone = events.every((e) => e.status === 'Completed');
@@ -1536,14 +1744,14 @@
             if (allDone) mark = ' ✓';
             else if (hasLive) mark = ' •';
             return `<button data-action="jump-day" data-day="${i}" class="chip-off shrink-0 ${hasLive ? 'ring-2 ring-kumkum-400' : ''}">
-              Day ${i + 1}${mark}<span class="sr-only"> — ${escapeHtml(day)}</span></button>`;
+              ${t('common.day')} ${i + 1}${mark}<span class="sr-only"> — ${escapeHtml(day)}</span></button>`;
           }).join('')}
         </nav>` : '';
 
       const sections = days.map(([day, events], i) => `
         <section id="day-${i}" class="scroll-mt-28">
           <div class="flex items-baseline gap-2 pt-2">
-            <h3 class="font-display text-lg text-kumkum-700">Day ${i + 1}</h3>
+            <h3 class="font-display text-lg text-kumkum-700">${t('common.day')} ${i + 1}</h3>
             <p class="text-sm text-ink-500">${escapeHtml(day)}</p>
           </div>
           <div class="paisley-divider my-2" aria-hidden="true"></div>
@@ -1634,7 +1842,7 @@
     <button data-action="${action}" class="btn btn-primary w-full mb-4">＋ ${label}</button>`;
 
   Views.control = (s) => {
-    const header = pageHeader('Host console', 'Event Control', '<b>Set Live &amp; Broadcast</b> updates the sheet, notifies the intended audience and opens WhatsApp with a ready-to-send message.', 'event-control');
+    const header = pageHeader(t('page.controlEyebrow'), t('page.controlTitle'), '<b>Set Live &amp; Broadcast</b> updates the sheet, notifies the intended audience and opens WhatsApp with a ready-to-send message.', 'event-control');
     if (!s.itinerary.length) {
       return `${header}${addButton('add-event', 'Add a ceremony')}${emptyState('🎛️', 'No ceremonies yet', 'Add the first ceremony of the celebration above.')}`;
     }
@@ -1830,14 +2038,14 @@
       </div>`;
 
     return `
-      ${pageHeader('Arrivals &amp; departures', 'Pick &amp; Drop', '', 'pick-drop-overview')}
-      <div class="flex gap-2 mb-3" role="tablist" aria-label="Pick-up, gift or drop">${modeTab('pickup', '🚐 Pick-up')}${modeTab('gift', '🎁 Gift')}${modeTab('drop', '🧳 Drop')}</div>
-      ${isGiftMode ? '' : addButton('add-pickup', 'Add a guest’s travel')}
+      ${pageHeader(t('page.pickupsEyebrow'), t('page.pickupsTitle'), '', 'pick-drop-overview')}
+      <div class="flex gap-2 mb-3" role="tablist" aria-label="${t('travel.arrivalsDepartures')}">${modeTab('pickup', `🚐 ${t('travel.pickup')}`)}${modeTab('gift', `🎁 ${t('travel.gift')}`)}${modeTab('drop', `🧳 ${t('travel.drop')}`)}</div>
+      ${isGiftMode ? '' : addButton('add-pickup', t('travel.add'))}
       <div class="card p-4 mb-3">
         <div class="flex justify-between text-sm text-ink-700"><span>${done} of ${progressTotal} ${mode.welcomed}</span><span class="font-semibold">${pct}%</span></div>
         <div class="mt-2 h-2 rounded-full bg-haldi-100 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-mehndi-400 to-mehndi-600 transition-all w-0" data-progress="${pct}"></div></div>
       </div>
-      <input type="search" data-action="pickup-search" value="${escapeHtml(s.pickupSearch)}" placeholder="Search name, contact, mode, email…" aria-label="Search travel plans" class="input" />
+      <input type="search" data-action="pickup-search" value="${escapeHtml(s.pickupSearch)}" placeholder="${t('travel.search')}" aria-label="${t('travel.searchLabel')}" class="input" />
       ${isGiftMode
         ? `<div class="flex gap-2 my-3" data-gift-progress="${giftDone}:${giftTarget}" data-families-gifted="${familiesGifted}"><span class="chip-on">${familiesGifted} families gifted</span><span class="chip-off">${Math.max(0, s.logistics.length - familiesGifted)} remaining</span></div>`
         : `<div class="flex gap-2 my-3 overflow-x-auto no-scrollbar">
@@ -1853,10 +2061,10 @@
       <div class="card p-4 mt-4 flex items-center gap-3">
         <div class="w-11 h-11 shrink-0 rounded-full bg-haldi-100 grid place-items-center text-xl" aria-hidden="true">🙏</div>
         <div class="flex-1 min-w-0">
-          <p class="text-xs text-ink-500">Plans changed? Please let us know</p>
+          <p class="text-xs text-ink-500">${t('travel.plansChanged')}</p>
           <p class="font-semibold text-ink-900 truncate">${escapeHtml(contact.name || 'The family')}</p>
         </div>
-        ${contact.phone ? `<a href="tel:${telHref(contact.phone)}" class="btn btn-primary btn-sm shrink-0">📞 Call</a>` : ''}
+        ${contact.phone ? `<a href="tel:${telHref(contact.phone)}" class="btn btn-primary btn-sm shrink-0">📞 ${t('travel.call')}</a>` : ''}
       </div>` : '';
     const step = (icon, label, when, status, done) => `
       <div class="flex items-start gap-3">
@@ -1867,15 +2075,15 @@
         </div>
       </div>`;
 
-    if (s.authStatus === 'offline') return `${pageHeader('Your journey', 'My Travel', '', 'travel-overview')}${emptyState('📶', 'You’re offline', 'Connect to the internet to see your pick-up and drop.')}${contactCard}`;
+    if (s.authStatus === 'offline') return `${pageHeader(t('page.travelEyebrow'), t('page.travelTitle'), '', 'travel-overview')}${emptyState('📶', t('travel.offline'), t('travel.offlineBody'))}${contactCard}`;
     if (!s.myTravel.length) {
       return `
-        ${pageHeader('Your journey', 'My Travel', '', 'travel-overview')}
-        ${emptyState('🚐', 'No travel plans yet', 'Once the family adds your arrival, your pick-up and drop will show up here.')}
+        ${pageHeader(t('page.travelEyebrow'), t('page.travelTitle'), '', 'travel-overview')}
+        ${emptyState('🚐', t('travel.noPlans'), t('travel.noPlansBody'))}
         ${contactCard}`;
     }
     return `
-      ${pageHeader('Your journey', 'My Travel', 'We will be there to receive you and to see you off. 🌼', 'travel-overview')}
+      ${pageHeader(t('page.travelEyebrow'), t('page.travelTitle'), 'We will be there to receive you and to see you off. 🌼', 'travel-overview')}
       <div class="space-y-3">
         ${s.myTravel.map((g) => `
           <article class="card p-4 space-y-3">
@@ -1883,9 +2091,9 @@
               <h3 class="font-display text-xl text-kumkum-700 truncate">${escapeHtml(g.name)}</h3>
               ${g.members ? `<span class="text-xs text-ink-500 shrink-0">${escapeHtml(g.members)} guest(s)</span>` : ''}
             </div>
-            ${step('🚐', 'Pick-up on arrival', g.arrival, g.pickupStatus, 'Picked Up')}
-            ${step('🧳', 'Drop on departure', g.departure, g.dropStatus, 'Dropped Off')}
-            <p class="text-xs text-ink-500">Travelling by <b>${escapeHtml(g.mode || '—')}</b>${g.contact ? ` · we’ll call ${escapeHtml(g.contact)}` : ''}</p>
+            ${step('🚐', t('travel.pickupArrival'), g.arrival, g.pickupStatus, 'Picked Up')}
+            ${step('🧳', t('travel.dropDeparture'), g.departure, g.dropStatus, 'Dropped Off')}
+            <p class="text-xs text-ink-500">${t('travel.travelling')} <b>${escapeHtml(g.mode || '—')}</b>${g.contact ? ` · ${t('travel.weCall')} ${escapeHtml(g.contact)}` : ''}</p>
           </article>`).join('')}
       </div>
       ${contactCard}`;
@@ -1988,18 +2196,18 @@
       </ul>`;
 
     return `
-      ${pageHeader('Guest list', 'Members &amp; access', 'Only people on this list can open the app. <b>Admins</b> host the event; <b>Atithis</b> (our guests) follow the schedule. Every change is recorded in the AuditLog.', 'members-overview')}
-      <div class="grid grid-cols-3 gap-2 text-center mb-4">${stat(s.members.length, 'Members')}${stat(adminCount, 'Admins')}${stat(s.members.length - adminCount, 'Atithis')}</div>
+      ${pageHeader(t('page.membersEyebrow'), t('page.membersTitle'), 'Only people on this list can open the app. <b>Admins</b> host the event; <b>Atithis</b> (our guests) follow the schedule. Every change is recorded in the AuditLog.', 'members-overview')}
+      <div class="grid grid-cols-3 gap-2 text-center mb-4">${stat(s.members.length, t('nav.members'))}${stat(adminCount, appLanguage === 'hi' ? 'होस्ट' : 'Admins')}${stat(s.members.length - adminCount, appLanguage === 'hi' ? 'अतिथि' : 'Atithis')}</div>
       <details data-group-manager ${s.groupManagerOpen || !s.groupCatalog.length ? 'open' : ''} class="group card mb-4 p-0">
         <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-2 p-4">
-          <span class="font-display text-xl text-kumkum-700">Group labels</span>
+          <span class="font-display text-xl text-kumkum-700">${t('members.groupLabels')}</span>
           <span class="flex shrink-0 items-center gap-2 text-xs font-semibold text-ink-500">
-            ${s.groupCatalog.length} added
+            ${s.groupCatalog.length} ${t('members.added')}
             <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
           </span>
         </summary>
         <div class="px-4 pb-4">
-        <p class="mt-1 text-xs text-ink-500">Create labels for member access and ceremony audiences. Archiving keeps current assignments but prevents new ones.</p>
+        <p class="mt-1 text-xs text-ink-500">${t('members.description')}</p>
         <form data-action="add-group" class="mt-3 flex gap-2" novalidate>
           <input name="label" maxlength="30" required placeholder="e.g. Family" aria-label="New group label" class="input min-w-0" />
           <button type="submit" ${Store.isPending('group:add') ? 'disabled' : ''} ${pendingAttrs('group:add')} class="btn btn-primary shrink-0">${spinnerOr('group:add', 'Add')}</button>
@@ -2017,25 +2225,25 @@
         <summary class="relative flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 p-4">
           <div class="flex items-start gap-3">
           <div>
-            <p class="eyebrow">New access</p>
-            <h3 class="font-display text-xl text-kumkum-700">Invite a member</h3>
+            <p class="eyebrow">${t('members.newAccess')}</p>
+            <h3 class="font-display text-xl text-kumkum-700">${t('members.invite')}</h3>
           </div>
           </div>
           <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
         </summary>
         <div class="px-4 pb-4">
-        <p class="text-xs text-ink-600">Add their Google email, choose their role, and assign any guest groups.</p>
+        <p class="text-xs text-ink-600">${appLanguage === 'hi' ? 'उनका Google ईमेल जोड़ें, भूमिका चुनें और मेहमान समूह तय करें।' : 'Add their Google email, choose their role, and assign any guest groups.'}</p>
         <form data-action="add-member" class="relative mt-3 space-y-3 rounded-2xl border border-haldi-200 bg-ivory-50 p-3" novalidate>
-          <label class="block text-xs font-semibold text-ink-600" for="new-member-email">Google email</label>
+          <label class="block text-xs font-semibold text-ink-600" for="new-member-email">${t('members.googleEmail')}</label>
           <input id="new-member-email" name="email" type="email" inputmode="email" autocomplete="off" required placeholder="guest@gmail.com" class="input" />
-          <label class="block text-xs font-semibold text-ink-600">Access role
+          <label class="block text-xs font-semibold text-ink-600">${t('members.role')}
             <select name="role" aria-label="Role" class="input mt-1">${roleOptions(GUEST_ROLE)}</select>
           </label>
-          <fieldset><legend class="block text-xs font-semibold text-ink-600">Guest groups (optional)</legend>
+          <fieldset><legend class="block text-xs font-semibold text-ink-600">${t('members.groupsOptional')}</legend>
             ${groupPicker(s.groupCatalog, [], 'add-member-groups')}
           </fieldset>
           <button type="submit" ${Store.isPending('member:add') ? 'disabled' : ''} ${pendingAttrs('member:add')} class="btn btn-primary w-full">
-            ${spinnerOr('member:add', 'Add member')}
+            ${spinnerOr('member:add', t('members.addMember'))}
           </button>
         </form>
         </div>
@@ -2043,15 +2251,15 @@
       <section data-section="member-search" class="card mb-4 border border-haldi-200 bg-gradient-to-br from-ivory-50 to-haldi-50 p-4">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <p class="eyebrow">Member directory</p>
-            <h3 class="font-display text-xl text-kumkum-700">Find a member</h3>
+            <p class="eyebrow">${t('members.directory')}</p>
+            <h3 class="font-display text-xl text-kumkum-700">${t('members.find')}</h3>
           </div>
           <span data-member-search-count class="shrink-0 rounded-full bg-kumkum-100 px-3 py-1 text-xs font-semibold text-kumkum-700">${list.length} of ${s.members.length}</span>
         </div>
         <div class="relative mt-3">
           <span class="pointer-events-none absolute inset-y-0 left-3 grid place-items-center text-ink-400" aria-hidden="true">⌕</span>
-          <input type="search" data-action="member-search" value="${escapeHtml(s.memberSearch)}" placeholder="Search by email or name…" aria-label="Search members by email or name" class="input min-h-[48px] pl-10 ${q ? 'pr-20' : ''}" />
-          ${q ? '<button type="button" data-action="member-search-clear" class="absolute inset-y-1 right-1 rounded-lg px-3 text-xs font-semibold text-kumkum-700 hover:bg-kumkum-50">Clear</button>' : ''}
+          <input type="search" data-action="member-search" value="${escapeHtml(s.memberSearch)}" placeholder="${t('members.search')}" aria-label="${t('members.search')}" class="input min-h-[48px] pl-10 ${q ? 'pr-20' : ''}" />
+          ${q ? `<button type="button" data-action="member-search-clear" class="absolute inset-y-1 right-1 rounded-lg px-3 text-xs font-semibold text-kumkum-700 hover:bg-kumkum-50">${t('common.clear')}</button>` : ''}
         </div>
       </section>
       ${list.length ? listHtml : empty}`;
@@ -2072,13 +2280,15 @@
       </div>` : '';
     const emptyText = s.isAdmin
       ? (all.length ? 'Nothing in this filter yet.' : 'Tap 📣 Announce to send your first note to guests.')
-      : 'When a host shares an event update, it will appear here.';
+      : t('notifications.empty');
     return `
-      ${pageHeader('Announcements from the hosts', 'Notifications', '', 'notifications-overview')}
+      ${pageHeader(t('page.notificationsEyebrow'), t('page.notificationsTitle'), '', 'notifications-overview')}
       <section class="card p-4 mb-3">
-        <p class="text-sm text-ink-600">${s.isAdmin ? 'Event updates and your announcements appear here. Use <b>📣 Announce</b> to send a new one.' : 'Event updates and host announcements appear here.'}</p>
+        <p class="text-sm text-ink-600">${s.isAdmin
+          ? (appLanguage === 'hi' ? 'कार्यक्रम अपडेट और आपकी घोषणाएं यहां दिखती हैं। नई घोषणा भेजने के लिए <b>📣 Announce</b> का उपयोग करें।' : 'Event updates and your announcements appear here. Use <b>📣 Announce</b> to send a new one.')
+          : t('notifications.empty')}</p>
         <button data-action="clear-notifications" ${!all.length || Store.isPending('notifications:clear') ? 'disabled' : ''} ${pendingAttrs('notifications:clear')} class="btn btn-ghost btn-sm mt-3 min-h-[44px]">
-          ${spinnerOr('notifications:clear', 'Clear notifications')}
+          ${spinnerOr('notifications:clear', appLanguage === 'hi' ? 'सूचनाएं साफ़ करें' : 'Clear notifications')}
         </button>
       </section>
       ${adminBar}
@@ -2119,16 +2329,16 @@
 
   const myRoomCard = (r, isGuest = false) => `<section class="card relative overflow-hidden p-5 text-center mb-4" data-my-room-card>
         <div class="toran absolute inset-x-0 top-0" aria-hidden="true"></div>
-        <p class="eyebrow mt-2">${isGuest ? 'Place of Stay' : 'My Place of Stay'}</p>
-        <p class="font-display text-2xl text-kumkum-700">${escapeHtml(r.stay || 'To be confirmed')}</p>
-        <p class="eyebrow mt-4">Room</p>
+        <p class="eyebrow mt-2">${isGuest ? t('room.place') : t('room.myPlace')}</p>
+        <p class="font-display text-2xl text-kumkum-700">${escapeHtml(r.stay || t('room.confirm'))}</p>
+        <p class="eyebrow mt-4">${t('room.room')}</p>
         <p class="font-display text-5xl text-kumkum-800" data-my-room>${escapeHtml(r.room)}</p>
-        ${isGuest ? '<p class="mt-4 text-sm text-ink-600">Need help with your room? Please reach out to the family.</p>' : ''}
+        ${isGuest ? `<p class="mt-4 text-sm text-ink-600">${t('room.help')}</p>` : ''}
       </section>`;
 
   const guestRoomView = (s) => `
-      ${pageHeader('Your stay', 'My Room', 'Where you are staying during the celebration.', 'rooms-overview')}
-      ${s.myRoom ? myRoomCard(s.myRoom, true) : emptyState('🏨', 'No room assigned yet', 'Your room will appear here once the family assigns it.')}`;
+      ${pageHeader(t('page.myRoomEyebrow'), t('page.myRoomTitle'), 'Where you are staying during the celebration.', 'rooms-overview')}
+      ${s.myRoom ? myRoomCard(s.myRoom, true) : emptyState('🏨', t('room.none'), t('room.noneBody'))}`;
 
   const adminRoomsView = (s) => {
     const q = s.roomSearch.trim().toLowerCase();
@@ -2165,18 +2375,18 @@
     }).join('');
     const filteredUnassigned = unassigned.filter((m) => !q || m.email.includes(q));
     return `
-      ${pageHeader('Stay & rooms', 'Rooms', 'Add places of stay, then assign members to rooms. Several members can share a room. Every change is recorded in the AuditLog.', 'rooms-overview')}
-      <div class="grid grid-cols-3 gap-2 text-center mb-4">${stat(roomCount, 'Rooms')}${stat(assigned, 'Assigned')}${stat(unassigned.length, 'Unassigned')}</div>
+      ${pageHeader(t('page.roomsEyebrow'), t('page.roomsTitle'), 'Add places of stay, then assign members to rooms. Several members can share a room. Every change is recorded in the AuditLog.', 'rooms-overview')}
+      <div class="grid grid-cols-3 gap-2 text-center mb-4">${stat(roomCount, t('nav.rooms'))}${stat(assigned, t('room.assigned'))}${stat(unassigned.length, t('room.unassigned'))}</div>
       <details data-stay-manager ${s.stayManagerOpen || !s.stayCatalog.length ? 'open' : ''} class="group card mb-4 p-0">
         <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-2 p-4">
-          <span class="font-display text-xl text-kumkum-700">Places of stay</span>
+          <span class="font-display text-xl text-kumkum-700">${t('room.places')}</span>
           <span class="flex shrink-0 items-center gap-2 text-xs font-semibold text-ink-500">
-            ${s.stayCatalog.length} added
+            ${s.stayCatalog.length} ${t('room.added')}
             <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
           </span>
         </summary>
         <div class="px-4 pb-4">
-        <p class="text-xs text-ink-500">Hotels, homes or guest houses. Archiving keeps current rooms but prevents new assignments.</p>
+        <p class="text-xs text-ink-500">${t('room.description')}</p>
         <form data-action="add-stay" class="mt-3 flex gap-2" novalidate>
           <input name="label" maxlength="30" required placeholder="e.g. Hotel Leela" aria-label="New place of stay" class="input min-w-0" />
           <button type="submit" ${Store.isPending('stay:add') ? 'disabled' : ''} ${pendingAttrs('stay:add')} class="btn btn-primary shrink-0">${spinnerOr('stay:add', 'Add')}</button>
@@ -2281,7 +2491,7 @@
       btn.classList.toggle('text-kumkum-700', active);
       btn.classList.toggle('text-ink-500', !active);
       const label = btn.querySelector('[data-nav-label]');
-      if (label && btn.dataset.tab === 'rooms') label.textContent = s.isAdmin ? 'Rooms' : 'My Room';
+      if (label && btn.dataset.tab === 'rooms') label.textContent = s.isAdmin ? t('nav.rooms') : t('nav.myRoom');
       const pill = btn.querySelector('.nav-pill');
       if (pill) { pill.classList.toggle('bg-kumkum-100', active); pill.classList.toggle('bg-transparent', !active); }
       btn.setAttribute('aria-current', active ? 'page' : 'false');
