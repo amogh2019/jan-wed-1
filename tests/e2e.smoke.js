@@ -54,7 +54,7 @@ function makeBackend() {
     { email: 'admin@gmail.com', role: 'Admin', addedBy: 'setup()', addedDate: '', tourStatus: 'Completed', groups: [], language: 'en', googleName: 'Host Admin' },
     { email: 'viewer@gmail.com', role: 'Viewer', addedBy: 'admin@gmail.com', addedDate: '', tourStatus: 'Completed', groups: [], language: 'en', name: 'Asha Verma' },
   ];
-  const itinerary = [{ id: '1', day: 'Fri', time: '10:00', title: 'Welcome', location: 'Hall',
+  const itinerary = [{ id: '1', day: 'Fri', time: '10:00', title: 'Welcome', hindiTitle: 'स्वागत', location: 'Hall', hindiLocation: 'हॉल',
     mapLink: 'https://maps.app.goo.gl/welcome123', status: 'Upcoming', groups: [] }];
   const groupCatalog = [];
   const stayCatalog = [];
@@ -839,7 +839,11 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.waitForTimeout(300);
     assert(!(await page.$('#tour-root')), 'tour does not replay after a sync');
     await page.click('#account-btn');
+    backend.delayMs = 300;
     await page.selectOption('#profile-language', 'hi');
+    await page.waitForSelector('#profile-language + span .spinner');
+    await page.waitForSelector('#toast-root >> text=भाषा हिन्दी पर बदल गई।');
+    backend.delayMs = 0;
     await page.waitForFunction(() => document.documentElement.lang === 'hi');
     assert(await page.textContent('[data-nav-key="nav.schedule"]') === 'कार्यक्रम', 'profile language switch translates app navigation');
     assert(backend.members.find((m) => m.email === 'viewer@gmail.com').language === 'hi', 'profile language preference persists in the mock member');
@@ -847,6 +851,8 @@ async function assertTourStep(page, id, tab, target = null) {
     await page.click('[data-tab="travel"]');
     assert(await page.textContent('#view h2') === 'मेरी यात्रा', 'Hindi mode translates the My Travel page heading');
     await page.click('[data-tab="schedule"]');
+    assert((await page.textContent('#view')).includes('स्वागत'), 'Hindi mode shows the Hindi itinerary title');
+    assert((await page.textContent('#view')).includes('हॉल'), 'Hindi mode shows the Hindi itinerary location');
     await page.click('#account-btn');
     await page.click('[data-modal="tour"]');
     await page.waitForSelector('#tour-root');

@@ -63,7 +63,7 @@ var HEADERS = {
 var OPTIONAL_HEADERS = {
   // MapLink: optional Google Maps link guests are taken to when they tap the ceremony's location.
   // Group: blank = for everyone; otherwise comma-separated labels ("Bride side, Family").
-  Itinerary: ['MapLink', 'Group'],
+  Itinerary: ['MapLink', 'Group', 'HindiTitle', 'HindiLocation'],
   // Groups: the member's labels; NotificationsClearedAt: when they last tapped "Clear" in Notifications.
   // Stay/Room: the member's room assignment (one per member; several members may share a room).
   // Name: the member's Google display name, saved once on their first sign-in and never overwritten.
@@ -448,14 +448,16 @@ var ACTIONS_ = {
     var day = requireString_(payload.day, 'day');
     var time = optionalString_(payload.time, 'time');
     var location = optionalString_(payload.location, 'location');
+    var hindiTitle = optionalString_(payload.hindiTitle, 'hindiTitle');
+    var hindiLocation = optionalString_(payload.hindiLocation, 'hindiLocation');
     var mapLink = optionalMapLink_(payload.mapLink);
     var groups = resolveGroups_(payload.groups, []);
-    if (mapLink || groups.length) ensureColumns_(SHEETS.ITINERARY, OPTIONAL_HEADERS.Itinerary);
+    if (mapLink || groups.length || hindiTitle || hindiLocation) ensureColumns_(SHEETS.ITINERARY, OPTIONAL_HEADERS.Itinerary);
 
     // New events always start as Upcoming; going Live (with push) is a separate, deliberate action.
     var table = readTable_(SHEETS.ITINERARY);
     var id = nextId_(table, 'EventID', DEFAULT_ID_PREFIX.Itinerary);
-    appendRecord_(table, { EventID: id, Day: day, Time: time, Title: title, Location: location, MapLink: mapLink, Group: groups.join(', '), Status: 'Upcoming' });
+    appendRecord_(table, { EventID: id, Day: day, Time: time, Title: title, Location: location, HindiTitle: hindiTitle, HindiLocation: hindiLocation, MapLink: mapLink, Group: groups.join(', '), Status: 'Upcoming' });
     writeAudit_(user.email, AUDIT_CATEGORY.EVENT, 'Added Event ' + id + ' ("' + title + '") on ' + day +
       (time ? ' at ' + time : '') + (location ? ' @ ' + location : '') + (mapLink ? ' (map: ' + mapLink + ')' : '') +
       (groups.length ? ' for ' + audienceLabel_(groups) : ''), req.timestamp);
@@ -1520,7 +1522,9 @@ function toEvent_(v, statusOverride) {
     day: formatDay_(v.Day),
     time: formatTime_(v.Time),
     title: String(v.Title || '').trim(),
+    hindiTitle: String(v.HindiTitle || '').trim(),
     location: String(v.Location || '').trim(),
+    hindiLocation: String(v.HindiLocation || '').trim(),
     mapLink: isMapsUrl_(String(v.MapLink || '').trim()) ? String(v.MapLink).trim() : '',
     groups: parseGroups_(v.Group),
     status: EVENT_STATUSES.indexOf(status) >= 0 ? status : 'Upcoming',

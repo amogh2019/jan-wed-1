@@ -41,9 +41,9 @@ function makeSheet(name, rows) {
 function createBackend({ members = [['admin@example.com', 'Admin', 'seed', '']], props = {}, overrides = {} } = {}) {
   const sheets = {
     Itinerary: makeSheet('Itinerary', [
-      ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status'],
-      ['1', 'Day 1', '10:00 AM', 'Welcome Brunch', 'Garden', 'Upcoming'],
-      ['2', 'Day 1', '7:00 PM', 'Sangeet', 'Ballroom', 'Upcoming'],
+      ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status', 'HindiTitle', 'HindiLocation'],
+      ['1', 'Day 1', '10:00 AM', 'Welcome Brunch', 'Garden', 'Upcoming', 'स्वागत ब्रंच', 'उद्यान'],
+      ['2', 'Day 1', '7:00 PM', 'Sangeet', 'Ballroom', 'Upcoming', 'संगीत', 'बॉलरूम'],
     ]),
     Logistics: makeSheet('Logistics', [
       ['ID', 'Name', 'Members', 'Contact', 'ArrivalDateTime', 'DepartureDateTime', 'Mode', 'PickupStatus'],

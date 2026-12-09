@@ -63,6 +63,25 @@ test('language: defaults to English, persists per member, and rejects unknown va
   assert.equal(b.call(VIEWER, 'session').data.language, 'hi');
 });
 
+test('itinerary: reads Hindi title/location and falls back to English values', () => {
+  const b = createBackend({ members: [[ADMIN, 'Admin', 'seed', ''], [VIEWER, 'Viewer', ADMIN, '']], overrides: { Itinerary: [
+    ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status', 'HindiTitle', 'HindiLocation'],
+    ['1', 'Day 1', '10:00 AM', 'Welcome Brunch', 'Garden', 'Upcoming', 'स्वागत ब्रंच', 'उद्यान'],
+    ['2', 'Day 1', '7:00 PM', 'Sangeet', 'Ballroom', 'Upcoming', '', ''],
+  ] } });
+  const itinerary = b.call(VIEWER, 'session').data.itinerary;
+  assert.equal(itinerary[0].hindiTitle, 'स्वागत ब्रंच');
+  assert.equal(itinerary[0].hindiLocation, 'उद्यान');
+  assert.equal(itinerary[1].hindiTitle, '');
+  assert.equal(itinerary[1].hindiLocation, '');
+  assert.equal(b.call(ADMIN, 'addEvent', { title: 'Reception', hindiTitle: 'स्वागत समारोह', day: 'Day 2', location: 'Hall', hindiLocation: 'भवन' }).ok, true);
+  const row = b.sheets.Itinerary.data.at(-1);
+  assert.ok(b.sheets.Itinerary.data[0].includes('HindiTitle'));
+  assert.ok(b.sheets.Itinerary.data[0].includes('HindiLocation'));
+  assert.equal(row[b.sheets.Itinerary.data[0].indexOf('HindiTitle')], 'स्वागत समारोह');
+  assert.equal(row[b.sheets.Itinerary.data[0].indexOf('HindiLocation')], 'भवन');
+});
+
 test('viewer session contains the schedule only', () => {
   const out = withViewer().call(VIEWER, 'session');
   assert.equal(out.ok, true);
@@ -257,7 +276,7 @@ test('tour: rejects bad status and non-members', () => {
 test('setup: creates missing tabs and headers on an empty workbook', () => {
   const b = createBackend({ members: [], overrides: { Itinerary: null, Logistics: null, Members: null, AuditLog: null } });
   b.sandbox.setup();
-  assert.deepEqual(b.sheets.Itinerary.data[0], ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status', 'MapLink', 'Group']);
+  assert.deepEqual(b.sheets.Itinerary.data[0], ['EventID', 'Day', 'Time', 'Title', 'Location', 'Status', 'MapLink', 'Group', 'HindiTitle', 'HindiLocation']);
   assert.deepEqual(b.sheets.Members.data[0], ['Email', 'Role', 'AddedBy', 'AddedDate', 'TourStatus', 'TourCompletedAt', 'Groups', 'NotificationsClearedAt', 'Stay', 'Room', 'Name', 'Language']);
   assert.deepEqual(b.sheets.Notifications.data[0], ['Timestamp', 'Title', 'Message', 'EventID', 'Groups', 'SentBy', 'PushStatus']);
   assert.deepEqual(b.sheets.Groups?.data?.[0], ['Label', 'Status']);
@@ -375,7 +394,7 @@ test('setup: existing data is preserved; missing columns appended; only blank ce
   const summary = b.sandbox.setup();
 
   const it = b.sheets.Itinerary.data;
-  assert.deepEqual(it[0], ['title', 'EventID', 'Day', 'Time', 'Location', ' status ', 'Notes', 'MapLink', 'Group'], 'existing headers kept in place; new column appended');
+  assert.deepEqual(it[0], ['title', 'EventID', 'Day', 'Time', 'Location', ' status ', 'Notes', 'MapLink', 'Group', 'HindiTitle', 'HindiLocation'], 'existing headers kept in place; new column appended');
   assert.equal(it[1][5], 'Upcoming', 'blank status backfilled');
   assert.equal(it[2][5], 'Live', 'filled status untouched');
   assert.equal(it[1][6], 'bring henna', 'extra column preserved');

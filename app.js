@@ -355,6 +355,8 @@
   let appLanguage = 'en';
   const normalizeLanguage = (language) => (String(language || '').toLowerCase() === 'hi' ? 'hi' : 'en');
   const t = (key) => I18N[appLanguage]?.[key] || I18N.en[key] || key;
+  const displayEventTitle = (event) => (appLanguage === 'hi' && event.hindiTitle ? event.hindiTitle : event.title);
+  const displayEventLocation = (event) => (appLanguage === 'hi' && event.hindiLocation ? event.hindiLocation : event.location);
   const setAppLanguage = (language) => {
     appLanguage = normalizeLanguage(language);
     document.documentElement.lang = appLanguage === 'hi' ? 'hi' : 'en';
@@ -1281,8 +1283,10 @@
       this.remember();
       if (!fresh.length) return;
       const e = fresh[0];
-      const where = e.location ? ` at ${e.location}` : '';
-      Toast.show(`🪔 ${e.title} has begun${where} — please join us!`, 'success', 6500);
+      const title = displayEventTitle(e);
+      const location = displayEventLocation(e);
+      const where = location ? ` at ${location}` : '';
+      Toast.show(`🪔 ${title} has begun${where} — please join us!`, 'success', 6500);
       Festive.petals(20);
     },
     reset() { this.seenLive = null; },
@@ -1293,7 +1297,7 @@
   const isMapsUrl = (url) => typeof url === 'string' && url.length <= 500 && MAPS_URL_RE.test(url);
   const mapsSearch = (text) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(text).slice(0, 200))}`;
   /** The admin-pinned Google Maps link when there is one, otherwise a search for the location name. */
-  const mapsLink = (e) => (isMapsUrl(e.mapLink) ? e.mapLink : (e.location ? mapsSearch(e.location) : ''));
+  const mapsLink = (e) => (isMapsUrl(e.mapLink) ? e.mapLink : (displayEventLocation(e) ? mapsSearch(displayEventLocation(e)) : ''));
 
   /* -------------------------------------------------------------- Welcome */
   // Auspicious opening: Ganesh Vandana, then a personal welcome. Plays on every sign-in and every
@@ -1645,9 +1649,9 @@
   const pin = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const clock = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
-  const locationLine = (e, cls = 'text-ink-500') => (e.location ? `
+  const locationLine = (e, cls = 'text-ink-500') => (displayEventLocation(e) ? `
     <a href="${escapeHtml(mapsLink(e))}"
-      class="inline-flex items-center gap-1 text-sm ${cls} hover:underline underline-offset-2">${pin}${escapeHtml(e.location)}</a>` : '');
+      class="inline-flex items-center gap-1 text-sm ${cls} hover:underline underline-offset-2">${pin}${escapeHtml(displayEventLocation(e))}</a>` : '');
 
   const ScheduleParts = {
     hero(s) {
@@ -1679,12 +1683,12 @@
             <span class="relative flex w-2.5 h-2.5"><span class="absolute inset-0 rounded-full bg-haldi-300 animate-ping"></span><span class="relative w-2.5 h-2.5 rounded-full bg-haldi-300"></span></span>
             ${t('schedule.happening')}
           </p>
-          <h2 class="relative mt-1 font-display text-2xl">${escapeHtml(e.title)}</h2>
+          <h2 class="relative mt-1 font-display text-2xl">${escapeHtml(displayEventTitle(e))}</h2>
           <p class="relative mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ivory-100">
             <span class="inline-flex items-center gap-1">${clock}${escapeHtml(e.time || 'Now')}</span>
-            ${e.location ? `<span class="inline-flex items-center gap-1">${pin}${escapeHtml(e.location)}</span>` : ''}
+            ${displayEventLocation(e) ? `<span class="inline-flex items-center gap-1">${pin}${escapeHtml(displayEventLocation(e))}</span>` : ''}
           </p>
-          ${e.location ? `<a href="${escapeHtml(mapsLink(e))}" class="relative btn btn-gold btn-sm mt-4">${t('schedule.takeMe')}</a>` : ''}
+          ${displayEventLocation(e) ? `<a href="${escapeHtml(mapsLink(e))}" class="relative btn btn-gold btn-sm mt-4">${t('schedule.takeMe')}</a>` : ''}
         </section>`).join('');
     },
 
@@ -1696,7 +1700,7 @@
           <p class="eyebrow">${t('schedule.upNext')}</p>
           <div class="mt-1 flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <h3 class="font-display text-lg text-kumkum-700">${escapeHtml(next.title)}</h3>
+              <h3 class="font-display text-lg text-kumkum-700">${escapeHtml(displayEventTitle(next))}</h3>
               <p class="mt-0.5 inline-flex items-center gap-1 text-sm text-ink-600">${clock}${escapeHtml([next.day, next.time].filter(Boolean).join(' · '))}</p>
               <div>${locationLine(next)}</div>
             </div>
@@ -1764,7 +1768,7 @@
                     <p class="inline-flex items-center gap-1 text-xs font-semibold text-ink-500">${clock}${escapeHtml(e.time)}</p>
                     ${badge(e.status)}
                   </div>
-                  <h4 class="mt-1 font-semibold text-ink-900">${escapeHtml(e.title)}</h4>
+                  <h4 class="mt-1 font-semibold text-ink-900">${escapeHtml(displayEventTitle(e))}</h4>
                   ${locationLine(e)}
                 </article>
               </li>`).join('')}
@@ -2669,7 +2673,10 @@
     async updateLanguage(language) {
       const next = normalizeLanguage(language);
       const data = await this.run(`language:${next}`, () => Api.post('updateLanguage', { language: next }));
-      if (!data) return;
+      if (!data) {
+        if (typeof this.openAccount === 'function') this.openAccount();
+        return;
+      }
       setAppLanguage(data.language);
       Store.set({ language: data.language });
       applyNavigationLanguage();
@@ -3102,11 +3109,13 @@
         key: 'event:add',
         fields: `
           ${field('Title', '<input name="title" required maxlength="200" placeholder="Haldi" class="input" />')}
+          ${field('Hindi Title (optional)', '<input name="hindiTitle" maxlength="200" placeholder="हल्दी" class="input" />')}
           <div class="grid grid-cols-2 gap-2">
             ${field('Day', '<input name="day" type="date" required class="input" />')}
             ${field('Time', '<input name="time" type="time" class="input" />')}
           </div>
           ${field('Location name (shown to guests)', '<input name="location" maxlength="200" placeholder="Lawn, Hotel Leela" class="input" />')}
+          ${field('Hindi Location name (optional)', '<input name="hindiLocation" maxlength="200" placeholder="लॉन, होटल लीला" class="input" />')}
           ${field('Audience groups (optional; no selection means everyone)', groupPicker(Store.state.groupCatalog, [], 'add-event-groups'))}
           <div>
             ${field('Google Maps link (optional)', '<input name="mapLink" type="url" inputmode="url" maxlength="500" placeholder="https://maps.app.goo.gl/…" class="input" />')}
@@ -3145,7 +3154,7 @@
           const day = toDayLabel(v.day);
           if (!v.title || !day) { Toast.show('Please add a title and pick a day.', 'error'); return null; }
           if (v.mapLink && !isMapsUrl(v.mapLink)) { Toast.show('Paste a Google Maps link (https://maps.app.goo.gl/… or https://www.google.com/maps/…), or leave it blank.', 'error'); return null; }
-          return { title: v.title, day, time: to12h(v.time), location: v.location, mapLink: v.mapLink, groups: checkedGroups(form) };
+          return { title: v.title, hindiTitle: v.hindiTitle, day, time: to12h(v.time), location: v.location, hindiLocation: v.hindiLocation, mapLink: v.mapLink, groups: checkedGroups(form) };
         },
         submit: async (payload, key) => {
           const data = await this.run(key, () => Api.post('addEvent', payload), `“${payload.title}” added 🪔`);
@@ -3252,10 +3261,13 @@
         </div>
         <p class="mt-4 text-sm text-ink-700">${s.isAdmin ? t('profile.admin') : t('profile.guest')}</p>
         <label class="block mt-4 text-xs font-semibold text-ink-500" for="profile-language">${t('profile.language')}</label>
-        <select id="profile-language" class="input mt-1 w-full">
-          <option value="en" ${s.language === 'en' ? 'selected' : ''}>${t('profile.english')}</option>
-          <option value="hi" ${s.language === 'hi' ? 'selected' : ''}>${t('profile.hindi')}</option>
-        </select>
+        <div class="mt-1 flex items-center gap-2">
+          <select id="profile-language" class="input w-full" ${Store.isPending('language:en') || Store.isPending('language:hi') ? 'disabled aria-busy="true"' : ''}>
+            <option value="en" ${s.language === 'en' ? 'selected' : ''}>${t('profile.english')}</option>
+            <option value="hi" ${s.language === 'hi' ? 'selected' : ''}>${t('profile.hindi')}</option>
+          </select>
+          ${Store.isPending('language:en') || Store.isPending('language:hi') ? '<span role="status" aria-label="Changing language"><span class="spinner" aria-hidden="true"></span><span class="sr-only">Changing language</span></span>' : ''}
+        </div>
         <button data-modal="tour" class="btn btn-ghost w-full mt-4">🪔 ${t('profile.tour')}</button>
         ${isStandalone() ? '' : `<button data-modal="install" class="btn btn-ghost w-full mt-2">📲 ${t('profile.install')}</button>`}
         ${s.isAdmin ? `<button data-modal="install-link" class="btn btn-ghost w-full mt-2">🔗 ${t('profile.installLink')}</button>` : ''}
@@ -3265,6 +3277,11 @@
         </div>`, {
         onMount: (root) => {
           root.querySelector('#profile-language')?.addEventListener('change', (event) => {
+            event.target.disabled = true;
+            event.target.setAttribute('aria-busy', 'true');
+            if (!event.target.parentElement.querySelector('[aria-label="Changing language"]')) {
+              event.target.insertAdjacentHTML('afterend', '<span role="status" aria-label="Changing language"><span class="spinner" aria-hidden="true"></span><span class="sr-only">Changing language</span></span>');
+            }
             void Actions.updateLanguage(event.target.value);
           });
           root.querySelector('[data-modal="cancel"]').addEventListener('click', () => Modal.close());

@@ -37,7 +37,7 @@ Tab names and required columns (exact header text; case/space differences are to
 
 | Tab | Required columns | Optional (added later) |
 |---|---|---|
-| `Itinerary` | EventID, Day, Time, Title, Location, Status (`Upcoming`/`Live`/`Completed`) | MapLink (Google Maps link), Group (comma-separated audience labels; blank means everyone) |
+| `Itinerary` | EventID, Day, Time, Title, Location, Status (`Upcoming`/`Live`/`Completed`) | MapLink (Google Maps link), Group (comma-separated audience labels; blank means everyone), HindiTitle, HindiLocation (Hindi view fallbacks to English Title/Location when blank) |
 | `Logistics` | ID, Name, Members, Contact, ArrivalDateTime, DepartureDateTime, Mode, PickupStatus (`Pending`/`Picked Up`) | Email (guest's Google email → their "My Travel" tab), DropStatus (`Pending`/`Dropped Off`, backfilled `Pending`), FormResponse (Timestamp of the Google Form response the row was created from), FamilyEmails (comma-separated extra emails that also see the row on "My Travel"; filled from the form's family emails, editable by hand in the Sheet), GiftCount (number of return gifts given to this family, blank/invalid reads as `0`) |
 | `Members` | Email, Role (`Admin`/`Atithi`; legacy `Viewer` = Atithi), AddedBy, AddedDate | TourStatus (`Pending`/`Completed`/`Skipped`), TourCompletedAt, Groups (comma-separated labels), NotificationsClearedAt, Name (Google display name, saved once at first sign-in), Stay (place-of-stay label), Room (room number/name, ≤20 chars), Language (`en`/`hi`, blank defaults to `en`) |
 | `AuditLog` | Timestamp, UserEmail, ActionCategory, Details | |
@@ -203,7 +203,8 @@ Do these in order (each step is reversible until the last):
 - Copy tone: warm, hosting-guests ("ji", "Welcome", "We're so glad you're here").
 
 ## 11. Changelog
-- **v1.8.24** Hindi language mode now translates app-authored page descriptions and common controls across Schedule, travel, rooms, notices and member views. Sheet-derived names, titles, locations and notice text remain unchanged. Cache `v1.8.24`.
+- **v1.8.25** Itinerary sheet data can now provide optional `HindiTitle` and `HindiLocation` columns. Hindi profile mode uses those values in viewer-facing schedule/live/up-next text, with English `Title`/`Location` fallbacks when blank. Admin add-ceremony forms collect both Hindi fields; profile language changes show the existing mutation spinner before the success toast. Cache `v1.8.25`.
+- **v1.8.24** Hindi language mode now translates app-authored page descriptions and common controls across Schedule, travel, rooms, notices and member views. Most Sheet-derived names and notice text remain unchanged. Cache `v1.8.24`.
 - **v1.8.23** Hindi language mode now translates tab/page headings, including Schedule, Notices, Event Control, Pick & Drop, My Travel, Members, Rooms and My Room. Cache `v1.8.23`.
 - **v1.8.22** Hindi language mode now includes the welcome splash and the complete role-specific guided tour. Tour titles, body copy and controls use the same frontend dictionary and English fallback. Cache `v1.8.22`.
 - **v1.8.21** Added an English/Hindi profile language switch. `Members.Language` is an optional additive sheet column (`en` default); `updateLanguage` changes only the caller's preference. Frontend UI copy uses a curated key-based dictionary with English fallback, while all Sheet-sourced event, travel, name and notice data remains English. Cache `v1.8.21`.
